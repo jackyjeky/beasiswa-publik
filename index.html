@@ -186,6 +186,7 @@
           <option value="all">Semua jenjang</option>
           <option value="calon">Calon mahasiswa</option>
           <option value="sma">SMP / SMA / SMK</option>
+          <option value="diploma">Diploma (D1–D4)</option>
           <option value="s1">S1 / D4</option>
           <option value="s2">S2</option>
           <option value="s3">S3</option>
@@ -202,6 +203,27 @@
           <option value="fellowship">Fellowship / riset</option>
           <option value="pelatihan">Pelatihan</option>
         </select></div>
+      <div class="fld"><label for="fWilayah">Wilayah</label>
+        <select id="fWilayah">
+          <option value="all">Semua wilayah</option>
+          <option value="dn">Dalam negeri</option>
+          <option value="ln">Luar negeri</option>
+        </select></div>
+      <div class="fld"><label for="fBahasa">Bahasa Inggris</label>
+        <select id="fBahasa">
+          <option value="all">Bahasa Inggris: apa saja</option>
+          <option value="none">Tidak perlu tes</option>
+          <option value="itp">TOEFL ITP / prediksi</option>
+          <option value="det">IELTS / iBT / DET</option>
+          <option value="unknown">Belum tercantum</option>
+        </select></div>
+      <div class="fld"><label for="fDana">Pendanaan</label>
+        <select id="fDana">
+          <option value="all">Semua pendanaan</option>
+          <option value="penuh">Penuh</option>
+          <option value="gratis">Gratis (pelatihan/kursus)</option>
+          <option value="parsial">Parsial / bantuan rutin</option>
+        </select></div>
       <div class="fld"><label for="fStatus">Status &amp; jadwal</label>
         <select id="fStatus">
           <option value="all">Semua status</option>
@@ -216,6 +238,8 @@
           <option value="name">Nama A–Z</option>
           <option value="new">Terbaru ditambahkan</option>
         </select></div>
+      <div class="fld"><label aria-hidden="true">&nbsp;</label>
+        <button class="btn" id="btnReset" type="button">Atur ulang filter</button></div>
       <div class="fld"><label aria-hidden="true">&nbsp;</label>
         <button class="btn" id="btnIcs" type="button">↓ Ekspor .ics</button></div>
     </div>
@@ -305,12 +329,26 @@ try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e){ saved
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){} };
 
 /* filter state */
-const F = { q:'', jenjang:'all', kategori:'all', status:'all', sort:'deadline', view:'list' };
+const F = { q:'', jenjang:'all', kategori:'all', wilayah:'all', bahasa:'all', dana:'all', status:'all', sort:'deadline', view:'list' };
+
+/* turunan filter: wilayah dari teks scope, pendanaan dari teks dana */
+const FOREIGN_RE = /(luar negeri|amerika|arab|qatar|inggris|austria|brazil|mesir|india|belanda|jerman|jepang|korea|malaysia|singapura|australia|kanada|china|cina|taiwan|thailand|rusia|russia|prancis|swiss|swedia|spanyol|italia|hong kong|maroko|pakistan|turki|uni emirat|brunei|denmark|selandia)/i;
+const wilayahOf = (s) => FOREIGN_RE.test(s.scope || '') ? 'ln' : 'dn';
+const danaKat = (s) => {
+  const d = (s.dana || '').toLowerCase();
+  if (d.includes('penuh')) return 'penuh';
+  if (d.includes('gratis')) return 'gratis';
+  return 'parsial';
+};
+const bahasaKat = (s) => (s.english === 'ibt' ? 'det' : (s.english || 'unknown'));
 function visible(s){
   const hay = [s.name, s.org, s.desc, s.benefit, s.jenjang, s.scope, (s.req||[]).join(' ')].join(' ').toLowerCase();
   if (F.q && !hay.includes(F.q)) return false;
   if (F.jenjang !== 'all' && s.jenjangKey !== F.jenjang) return false;
   if (F.kategori !== 'all' && s.kategori !== F.kategori) return false;
+  if (F.wilayah !== 'all' && wilayahOf(s) !== F.wilayah) return false;
+  if (F.bahasa !== 'all' && bahasaKat(s) !== F.bahasa) return false;
+  if (F.dana !== 'all' && danaKat(s) !== F.dana) return false;
   const st = statusOf(s);
   if (F.status === 'bisa' && !(st === 'buka' || st === 'segera' || st === 'perkiraan')) return false;
   if (F.status === 'segera') return !!s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60;
@@ -499,8 +537,37 @@ function setView(v){
 function refresh(){ renderList(); if (F.view === 'cal') renderCal(); }
 let debounce = null;
 $('q').addEventListener('input', (e) => { clearTimeout(debounce); debounce = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); refresh(); }, 120); });
+function annotateCounts(){
+  const specs = [
+    ['fJenjang', (s) => s.jenjangKey],
+    ['fKategori', (s) => s.kategori],
+    ['fWilayah', (s) => wilayahOf(s)],
+    ['fBahasa', (s) => bahasaKat(s)],
+    ['fDana', (s) => danaKat(s)],
+  ];
+  for (const [id, keyFn] of specs){
+    const sel = $(id); if (!sel) continue;
+    [...sel.options].forEach((o) => {
+      if (o.value === 'all') return;
+      if (!o.dataset.label) o.dataset.label = o.textContent;
+      const n = DATA.filter((s) => keyFn(s) === o.value).length;
+      o.textContent = o.dataset.label + ' (' + n + ')';
+    });
+  }
+}
 $('fJenjang').onchange = (e) => { F.jenjang = e.target.value; refresh(); };
 $('fKategori').onchange = (e) => { F.kategori = e.target.value; refresh(); };
+$('fWilayah').onchange = (e) => { F.wilayah = e.target.value; refresh(); };
+$('fBahasa').onchange = (e) => { F.bahasa = e.target.value; refresh(); };
+$('fDana').onchange = (e) => { F.dana = e.target.value; refresh(); };
+$('btnReset').onclick = () => {
+  F.q = ''; F.jenjang = 'all'; F.kategori = 'all'; F.wilayah = 'all';
+  F.bahasa = 'all'; F.dana = 'all'; F.status = 'all'; F.sort = 'deadline';
+  $('q').value = '';
+  ['fJenjang','fKategori','fWilayah','fBahasa','fDana','fStatus'].forEach((id) => { $(id).value = 'all'; });
+  $('fSort').value = 'deadline';
+  refresh();
+};
 $('fStatus').onchange = (e) => { F.status = e.target.value; refresh(); };
 $('fSort').onchange = (e) => { F.sort = e.target.value; refresh(); };
 $('viewSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
@@ -514,6 +581,7 @@ $('sourceList').innerHTML = (META.sources || []).map(s =>
   (s.note ? ' — ' + esc(s.note) : '') + '</li>').join('');
 $('footChecked').textContent = 'Data terakhir diperiksa ' + (META.checked || '-') + '. Entri bertanda baru ditambahkan dalam 14 hari terakhir.';
 
+annotateCounts();
 renderStats(); renderList();
 </script>
 </body>

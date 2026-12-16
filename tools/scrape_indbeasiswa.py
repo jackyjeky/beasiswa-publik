@@ -20,6 +20,7 @@ import argparse
 import html as htmlmod
 import json
 import re
+import time
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -46,6 +47,25 @@ def fetch(url: str) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
+def fetch_page(page: int, reference_title: str = "") -> str:
+    """Ambil satu halaman listing dengan jeda sopan + deteksi pengulangan.
+
+    Server pernah menyajikan halaman pertama berulang saat request terlalu
+    rapat (throttling), jadi: pakai URL kanonik /page/N/, jeda 1,2 detik,
+    dan bila judul kartu pertama sama dengan halaman referensi, tunggu lalu
+    coba sekali lagi.
+    """
+    url = BASE + "/" if page == 1 else f"{BASE}/page/{page}/"
+    html = fetch(url)
+    if reference_title and page > 1:
+        cards = parse_listing(html, "9999-12-31")
+        first_title = next(iter(cards.values()), {}).get("title", "") if cards else ""
+        if first_title and first_title == reference_title:
+            time.sleep(5)
+            html = fetch(url)
+    return html
+
+
 def clean(fragment: str) -> str:
     text = re.sub(r"<[^>]+>", " ", fragment)
     text = htmlmod.unescape(text)
@@ -58,18 +78,55 @@ def first_field(pattern, block: str) -> str:
     return clean(m.group(1)) if m else ""
 
 
+MONTHS_ID = {
+    "januari": 1, "jan": 1, "februari": 2, "feb": 2, "maret": 3, "mar": 3,
+    "april": 4, "apr": 4, "mei": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
+    "agustus": 8, "agu": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
+    "november": 11, "nov": 11, "desember": 12, "des": 12,
+}
+TITLE_DEADLINE_RE = re.compile(r"\s*\(Deadline:\s*([^)]+)\)\s*$", re.I)
+
+
+def parse_id_date(text: str):
+    """'8 Juli 2026' / '15 Nov 2025' / '03/01/2027' / '2027-01-03' -> ISO atau ''."""
+    if not text:
+        return ""
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if m:
+        return text[m.start():m.end()]
+    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+    if m:
+        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    m = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", text)
+    if m and m.group(2).lower() in MONTHS_ID:
+        return f"{m.group(3)}-{MONTHS_ID[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+    return ""
+
+
 def parse_listing(page_html: str, today_iso: str):
     found = {}
     for block in CARD_RE.findall(page_html):
         title = first_field(TITLE_RE, block)
         detail = DETAIL_RE.search(block)
-        date_m = DATE_ATTR_RE.search(block)
-        if not title or not detail or not date_m:
+        if not title or not detail:
             continue
         url, slug = detail.group(1), detail.group(2)
+        # deadline: atribut > teks div deadline > teks "(Deadline: ...)" di judul
+        # (kartu generasi transisi hanya punya yang terakhir)
+        deadline_iso = ""
+        date_m = DATE_ATTR_RE.search(block)
+        if date_m:
+            deadline_iso = date_m.group(1)
+        if not deadline_iso:
+            deadline_iso = parse_id_date(first_field(FIELD_RES["deadline_raw"], block))
+        title_deadline = TITLE_DEADLINE_RE.search(title)
+        if not deadline_iso and title_deadline:
+            deadline_iso = parse_id_date(title_deadline.group(1))
+        if not deadline_iso:
+            continue  # kartu lama tanpa deadline di listing: tidak bisa disaring dari sini
+        title = TITLE_DEADLINE_RE.sub("", title).strip()
         jenjang = first_field(FIELD_RES["jenjang"], block)
         jenjang = re.sub(r"^Jenjang:\s*", "", jenjang).strip()
-        deadline_iso = date_m.group(1)
         found[slug] = {
             "slug": slug,
             "title": title,
@@ -96,10 +153,21 @@ def main():
 
     today_iso = date.today().isoformat()
     merged = {}
+    reference_title = ""
     for page in range(1, args.pages + 1):
-        url = BASE + "/" if page == 1 else f"{BASE}/?paged={page}"
-        print(f"mengambil {url}")
-        merged.update(parse_listing(fetch(url), today_iso))
+        url = BASE + "/" if page == 1 else f"{BASE}/page/{page}/"
+        print(f"mengambil {url}", flush=True)
+        try:
+            page_html = fetch_page(page, reference_title)
+        except Exception as exc:  # satu halaman gagal tidak menggugurkan sisanya
+            print(f"  gagal halaman {page}: {exc}", flush=True)
+            time.sleep(3)
+            continue
+        parsed = parse_listing(page_html, today_iso)
+        if page == 1 and parsed:
+            reference_title = next(iter(parsed.values())).get("title", "")
+        merged.update(parsed)
+        time.sleep(1.2)
 
     items = sorted(merged.values(), key=lambda x: (x["deadline"], x["slug"]))
     out = Path(args.out)

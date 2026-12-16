@@ -924,5 +924,33 @@ window.BEASISWA = [
     source: 'INDBeasiswa · Kemdiktisaintek (situs resmi)',
     checked: '16 Desember 2026',
     added: '2026-12-16'
+  },
+  {
+    id: 'taiwan-icdf-2027',
+    name: 'TaiwanICDF Scholarship 2027 — S2/S3 Taiwan',
+    org: 'TaiwanICDF (International Cooperation and Development Fund)',
+    jenjang: 'S2, S3',
+    jenjangKey: 's2',
+    kategori: 'exchange',
+    scope: 'Taiwan',
+    dana: 'Penuh',
+    deadline: '2027-03-15',
+    from: null, to: null,
+    deadlineLabel: '15 Mar 2027',
+    confidence: 'perlu-cek',
+    benefit: 'Biaya kuliah & kredit semester, tunjangan NT$18.000/bulan (Master) atau NT$20.000/bulan (PhD), tiket ekonomi PP Indonesia–Taiwan, asrama mahasiswa, asuransi kesehatan & kecelakaan, biaya buku',
+    effort: 4,
+    english: 'unknown',
+    desc: 'Beasiswa penuh TaiwanICDF untuk mahasiswa internasional (termasuk Indonesia) kuliah Master (S2) dan PhD (S3) di perguruan tinggi Taiwan.',
+    req: [
+      'Warga negara dari negara yang dapat mengikuti TaiwanICDF Scholarship (termasuk Indonesia); bukan warga Republic of China (Taiwan)',
+      'Memenuhi persyaratan universitas tujuan di Taiwan yang dipilih'
+    ],
+    note: 'Info dihimpun dari INDBeasiswa — pendaftaran online di web.icdf.org.tw, lalu formulir cetak + berkas dikirim ke Kantor TETO Jakarta; verifikasi program studi & guidebook resmi sebelum mendaftar.',
+    link: 'https://web.icdf.org.tw/ICDF_TSP/WelcomeStart.aspx',
+    info: 'https://indbeasiswa.com/beasiswa-taiwan-icdf/',
+    source: 'INDBeasiswa · TaiwanICDF (situs resmi)',
+    checked: '16 Desember 2026',
+    added: '2026-12-16'
   }
 ];

@@ -1,6 +1,6 @@
 # Beasiswa Publik
 
-Direktori pencarian beasiswa Indonesia untuk umum — 49 program dan jalur magang terkurasi lengkap dengan syarat, manfaat, tenggat, dan tautan resmi penyelenggara. Saring berdasarkan jenjang, kategori, wilayah, bahasa Inggris, dan pendanaan; simpan yang diminati; pantau tenggatnya lewat linimasa dan kalender.
+Direktori pencarian beasiswa Indonesia untuk umum — 53 program dan jalur magang terkurasi lengkap dengan syarat, manfaat, tenggat, dan tautan resmi penyelenggara. Saring berdasarkan jenjang, kategori, wilayah, bahasa Inggris, dan pendanaan; simpan yang diminati; pantau tenggatnya lewat linimasa dan kalender.
 
 **Versi live:** https://jackyjeky.github.io/beasiswa-publik/
 

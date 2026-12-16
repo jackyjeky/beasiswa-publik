@@ -1847,5 +1847,152 @@ window.BEASISWA = [
     "source": "Chevening (situs resmi)",
     "checked": "2026-12-16",
     "added": "2026-12-16"
+  },
+  {
+    "id": "vlir-uos-icp-connect-2027",
+    "name": "VLIR-UOS ICP Connect Scholarships 2027–2028 — Belgia",
+    "org": "VLIR-UOS · Pemerintah Belgia",
+    "jenjang": "S2 (ICP Connect programmes)",
+    "jenjangKeys": [
+      "s2"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Belgia",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa penuh (mengikuti call ICP Connect)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Call 2027–2028 dibuka — tenggat per program di situs resmi",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa untuk mengikuti program ICP Connect berbahasa Inggris di satu atau beberapa universitas Flemish, Belgia (call 2027–2028 telah dibuka)",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "VLIR-UOS ICP Connect adalah program master terakreditasi berbahasa Inggris di universitas Flemish untuk pelamar dari 25 negara mitra di Afrika, Asia, dan Amerika Latin; call 2027–2028 dibuka dengan tenggat per program yang diperbarui di situs resmi.",
+    "req": [
+      "Kewarganegaraan & domisili negara mitra yang memenuhi kriteria (cek halaman resmi)",
+      "Syarat program mengikuti ICP Connect yang dipilih"
+    ],
+    "note": "Status call dibuka terverifikasi dari halaman resmi VLIR-UOS (16 Des 2026); tenggat persis berbeda per program — pastikan di halaman program pilihanmu.",
+    "link": "https://www.vliruos.be/get-funded/study-scholarships",
+    "info": "https://www.vliruos.be/get-funded/study-scholarships",
+    "source": "VLIR-UOS (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "manaaki-nz-scholarship",
+    "name": "Manaaki New Zealand Scholarships — Selandia Baru",
+    "org": "Education New Zealand / MFAT · Pemerintah Selandia Baru",
+    "jenjang": "S1 & S2 (tertiary)",
+    "jenjangKeys": [
+      "calon",
+      "s1",
+      "s2"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Selandia Baru",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa penuh (mengikuti ketentuan Manaaki)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Jendela aplikasi mengikuti wilayah — cek halaman resmi",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa Pemerintah Selandia Baru untuk studi sarjana dan pascasarjana di universitas Selandia Baru (komponen mengikuti ketentuan Manaaki resmi)",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Manaaki New Zealand Scholarships adalah skema beasiswa Pemerintah Selandia Baru untuk pelajar internasional (termasuk Indonesia) pada jenjang sarjana dan pascasarjana; proses aplikasi berbeda per wilayah.",
+    "req": [
+      "Cek negara eligible, kriteria, dan subjek prioritas di situs resmi",
+      "Mengikuti proses aplikasi khusus wilayah Indonesia pada jendela yang diumumkan"
+    ],
+    "note": "Halaman how-to-apply resmi tidak mencantumkan tanggal Indonesia pada pemeriksaan 16 Des 2026 — pantau halaman tersebut untuk jendela wilayah Indonesia berikutnya.",
+    "link": "https://www.nzscholarships.govt.nz/how-to-apply-for-a-scholarship/",
+    "info": "https://www.nzscholarships.govt.nz/",
+    "source": "Manaaki New Zealand Scholarships (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "mext-japan",
+    "name": "MEXT Scholarship Jepang — Siklus Berikutnya (S1 & Research Students)",
+    "org": "MEXT · Pemerintah Jepang",
+    "jenjang": "S1 (Gakubu) & S2/S3 (Research Students)",
+    "jenjangKeys": [
+      "calon",
+      "sma",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Jepang",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Penuh (beasiswa pemerintah Jepang)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Siklus 2027 telah tutup (Apr 2026) — pantau siklus berikutnya",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa penuh Pemerintah Jepang (MEXT) untuk kuliah S1 dan studi pascasarjana (research students) di universitas negeri Jepang",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Monbukagakusho (MEXT) menawarkan beasiswa penuh rutin tiap tahun: Undergraduate (Gakubu) untuk lulusan SMA/sederajat dan Research Students untuk lulusan D4/S1/S2. Siklus 2027 Indonesia memiliki tenggat April 2026 (S1: 19 Apr 2026; Research: 22 Apr 2026) dan telah tutup.",
+    "req": [
+      "Mengikuti pengumuman Kedutaan Jepang untuk Indonesia pada siklus berikutnya",
+      "Syarat akademik & bahasa mengikuti pedoman MEXT tahun berjalan"
+    ],
+    "note": "Tanggal tutup siklus 2027 dari pencatatan INDBeasiswa atas pengumuman resmi; jadwal siklus berikutnya belum diumumkan saat dicek — pantau situs Kedutaan Jepang & Study in Japan.",
+    "link": "https://www.studyinjapan.go.jp/en/",
+    "info": "https://indbeasiswa.com/beasiswa-mext-research-students/",
+    "source": "INDBeasiswa (deadline siklus 2027) — verifikasi siklus berikut di Study in Japan",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "daad-epos",
+    "name": "DAAD EPOS — Pascasarjana Pembangunan Jerman (S2/S3)",
+    "org": "DAAD · Pemerintah Jerman",
+    "jenjang": "S2 & S3 profesional",
+    "jenjangKeys": [
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Jerman",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa DAAD (komponen mengikuti program EPOS)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Tenggat per kursus EPOS — cek database resmi DAAD",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa DAAD EPOS untuk profesional dari negara berkembang mengikuti program pascasarjana terkait pembangunan di Jerman (komponen mengikuti program)",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "EPOS (Development-Related Postgraduate Courses) adalah kumpulan program pascasarjana DAAD untuk profesional berpengalaman minimal dua tahun; tenggat aplikasi berbeda per kursus.",
+    "req": [
+      "Pengalaman kerja relevan minimal dua tahun (syarat program EPOS)",
+      "Syarat khusus mengikuti kursus EPOS pilihan di database resmi DAAD"
+    ],
+    "note": "Tenggat EPOS berbeda per program dan umumnya jauh sebelum tahun akademik dimulai — pastikan tanggal kursus tujuan di database resmi DAAD untuk intake berikutnya.",
+    "link": "https://www.daad.de/en/",
+    "info": "https://www.daad.de/en/",
+    "source": "DAAD (situs resmi) — detail tenggat per kursus di database DAAD",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
   }
 ];

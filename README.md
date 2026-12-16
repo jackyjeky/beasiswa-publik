@@ -1,6 +1,6 @@
-# Beasiswa Publik
+# beasiswa-publik
 
-Direktori pencarian beasiswa Indonesia untuk umum: cari, saring berdasarkan jenjang/kategori/status, lihat syarat dan manfaat, simpan yang diminati, dan ikuti tenggatnya lewat kalender.
+Public Indonesian scholarship directory: cari, saring berdasarkan jenjang/kategori/status, lihat syarat dan manfaat, simpan yang diminati, dan ikuti tenggatnya lewat kalender.
 
 Situs ini agregator kurasi, bukan situs resmi penyelenggara. Setiap entri menaut ke sumber resmi dan mencantumkan tanggal pemeriksaan terakhir &mdash; selalu verifikasi syarat dan jadwal di tautan resmi sebelum mendaftar.
 

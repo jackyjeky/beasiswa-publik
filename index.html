@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beasiswa Publik — Cari, saring, dan ikuti tenggat beasiswa Indonesia</title>
+<meta name="description" content="Direktori pencarian beasiswa Indonesia untuk umum: saring berdasarkan jenjang, kategori, dan tenggat, lihat syarat dan manfaat, simpan yang diminati, dan pantau jadwalnya.">
+<meta property="og:title" content="Beasiswa Publik — Direktori beasiswa Indonesia">
+<meta property="og:description" content="Cari beasiswa dalam &amp; luar negeri lengkap dengan syarat, manfaat, deadline, dan tautan resmi.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Cpath d='M8 11h16M8 16h11M8 21h7' stroke='%23e9a83f' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#faf6ee; --panel:#fffdf7; --panel2:#f4ecdc; --line:#e4d7bf; --line2:#d8c8a6;
+    --ink:#211a12; --muted:#6f6252; --dim:#9a8a71;
+    --accent:#e9a83f; --accent-deep:#96680f;
+    --green:#2e7d4f; --amber:#b45309; --red:#b3261e; --slate:#4c5b73;
+    --green-bg:#e3efe6; --amber-bg:#f8ecd4; --red-bg:#f9e3e0; --slate-bg:#e4e9f0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; padding:28px 18px 80px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  a{color:var(--accent-deep)}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:20px}
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-deep)}
+  h1{margin:4px 0 6px;font-size:32px;line-height:1.15;letter-spacing:-.5px;font-weight:800}
+  .sub{color:var(--muted);font-size:14.5px;max-width:680px;margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--muted)}
+  .stat b{color:var(--ink)}
+  .stat.hot b{color:var(--amber)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap}
+  .searchbox{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:0 12px}
+  .searchbox input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;padding:11px 0;color:var(--ink);min-width:0}
+  .searchbox input:focus{outline:none}
+  .searchbox:focus-within{border-color:var(--accent-deep)}
+  .filtrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}
+  select{
+    font:inherit;font-size:13.5px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line2);border-radius:10px;padding:8px 10px;max-width:100%;
+  }
+  .viewseg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .viewseg button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:650;padding:6px 14px;border-radius:8px;cursor:pointer}
+  .viewseg button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+  .btn{
+    border:1px solid var(--line2);background:var(--panel);color:var(--ink);
+    font-size:13px;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--accent-deep)}
+  .resultline{font-size:13px;color:var(--muted);margin:2px 2px 14px}
+  .resultline b{color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .card.saved{border-color:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent)}
+  .card.flash{outline:2px solid var(--accent-deep);outline-offset:2px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:3px 10px}
+  .pill.buka{background:var(--green-bg);color:var(--green)}
+  .pill.segera{background:var(--amber-bg);color:var(--amber)}
+  .pill.perkiraan{background:var(--slate-bg);color:var(--slate)}
+  .pill.tutup{background:var(--red-bg);color:var(--red)}
+  .pill.conf{background:transparent;border:1px solid var(--line2);color:var(--muted);font-weight:600}
+  .newtag{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#6d4c00;background:#fbe3ae;border-radius:999px;padding:2px 8px}
+  .card h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.2px;font-weight:750}
+  .org{font-size:12.5px;color:var(--muted);margin-top:-4px}
+  .dl{font-size:13px;color:var(--muted)}
+  .dl b{color:var(--ink)}
+  .left-days{font-size:12.5px;color:var(--dim)}
+  .left-days.hot{color:var(--amber);font-weight:700}
+  .left-days.over{color:var(--red);font-weight:700}
+  .meta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--panel2);border-bottom:1px solid var(--panel2);padding:8px 0}
+  .meta b{color:var(--ink);font-weight:650}
+  .desc{font-size:13.5px;color:var(--ink);margin:0}
+  .benefit{font-size:13px;color:var(--muted);margin:0}
+  .benefit b{color:var(--accent-deep)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .go{background:var(--ink);color:#fdf6e3;border:1px solid var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none}
+  .go:hover{background:#38302a}
+  .ghost{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:650;text-decoration:none;cursor:pointer}
+  .ghost:hover{border-color:var(--accent-deep)}
+  .ghost.on{background:#fbe3ae;border-color:var(--accent-deep)}
+  .empty{background:var(--panel);border:1px dashed var(--line2);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted);font-size:14px;grid-column:1/-1}
+
+  /* ---------- calendar ---------- */
+  .calhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .calhead h2{margin:0;font-size:18px;font-weight:750;min-width:180px}
+  .nav{display:flex;gap:6px}
+  .nav button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+  .nav button:hover{border-color:var(--accent-deep)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:9px}
+  .dow{font-size:11px;color:var(--dim);text-align:center;padding:5px 0;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .day{position:relative;min-height:58px;border-radius:8px;padding:6px;font-size:12px;color:var(--muted);border:1px solid transparent}
+  .day.void{opacity:.3}
+  .day .num{font-weight:650;font-variant-numeric:tabular-nums}
+  .day.today{background:var(--amber-bg);border-color:var(--accent);color:var(--ink)}
+  .day.today .num::after{content:" · hari ini";font-size:9px;font-weight:700;color:var(--accent-deep)}
+  .day.inwin{background:#f1f6ee;color:var(--ink);cursor:pointer}
+  .day.has{background:var(--panel2);border-color:var(--line2);color:var(--ink);cursor:pointer}
+  .day.has:hover,.day.inwin:hover{border-color:var(--accent-deep)}
+  .day .marks{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+  .mk{width:6px;height:6px;border-radius:50%;background:var(--accent-deep)}
+  .mk.exchange{background:var(--slate)} .mk.pemerintah{background:var(--green)} .mk.swasta{background:var(--amber)}
+  .day .tag{font-size:9.5px;line-height:1.25;color:var(--muted);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .calnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:8px;height:8px;border-radius:50%;display:block;background:var(--accent-deep)}
+  .legend i.g{background:var(--green)} .legend i.s{background:var(--slate)} .legend i.a{background:var(--amber)}
+
+  /* ---------- modal ---------- */
+  .backdrop{position:fixed;inset:0;background:rgba(28,21,12,.55);display:none;align-items:flex-start;justify-content:center;padding:22px 14px;z-index:50;overflow-y:auto}
+  .backdrop.open{display:flex}
+  .modal{background:var(--panel);border-radius:16px;max-width:680px;width:100%;padding:24px 24px 20px;border:1px solid var(--line2)}
+  .modal h2{margin:2px 0 4px;font-size:21px;line-height:1.3}
+  .modal .org2{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .modal h4{margin:18px 0 6px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-deep)}
+  .modal p{margin:0 0 8px;font-size:14px}
+  .modal ul{margin:0;padding-left:20px;font-size:14px}
+  .modal li{margin:3px 0}
+  .provenance{background:var(--panel2);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--muted);margin-top:16px}
+  .modal .actions{justify-content:flex-start;margin-top:16px}
+  .xbtn{float:right;border:1px solid var(--line2);background:var(--panel);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted)}
+  footer h3{font-size:13px;color:var(--ink);margin:0 0 8px}
+  footer ul{margin:0 0 12px;padding-left:18px}
+  footer li{margin:3px 0}
+  footer .note{border-left:3px solid var(--accent);padding-left:12px;margin:12px 0;max-width:760px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:640px){
+    body{padding:20px 12px 64px}
+    h1{font-size:26px}
+    .cards{grid-template-columns:1fr}
+    .day{min-height:46px;padding:4px}
+    .day .tag{display:none}
+    .calhead h2{min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Direktori beasiswa Indonesia</div>
+    <h1>Beasiswa Publik</h1>
+    <p class="sub">Cari beasiswa dalam dan luar negeri untuk semua jenjang — saring berdasarkan jenjang, kategori, dan status, lihat syarat &amp; manfaatnya, simpan yang diminati, dan pantau tenggatnya. Setiap entri menaut ke sumber resmi.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <div class="searchbox">
+        <span aria-hidden="true">⌕</span>
+        <label class="sr" for="q">Cari beasiswa</label>
+        <input id="q" type="search" placeholder="Cari nama program, penyelenggara, kata kunci…" autocomplete="off">
+      </div>
+      <div class="viewseg" id="viewSeg" role="group" aria-label="Tampilan">
+        <button type="button" data-view="list" class="on">Daftar</button>
+        <button type="button" data-view="cal">Kalender</button>
+      </div>
+    </div>
+    <div class="filtrow">
+      <div class="fld"><label for="fJenjang">Jenjang</label>
+        <select id="fJenjang">
+          <option value="all">Semua jenjang</option>
+          <option value="calon">Calon mahasiswa</option>
+          <option value="sma">SMP / SMA / SMK</option>
+          <option value="s1">S1 / D4</option>
+          <option value="s2">S2</option>
+          <option value="s3">S3</option>
+          <option value="umum">Umum / profesional</option>
+        </select></div>
+      <div class="fld"><label for="fKategori">Kategori</label>
+        <select id="fKategori">
+          <option value="all">Semua kategori</option>
+          <option value="pemerintah">Pemerintah</option>
+          <option value="swasta">Swasta / korporat</option>
+          <option value="kampus">Kampus</option>
+          <option value="exchange">Exchange / luar negeri</option>
+          <option value="afirmasi">Afirmasi</option>
+          <option value="fellowship">Fellowship / riset</option>
+          <option value="pelatihan">Pelatihan</option>
+        </select></div>
+      <div class="fld"><label for="fStatus">Status &amp; jadwal</label>
+        <select id="fStatus">
+          <option value="all">Semua status</option>
+          <option value="bisa">Bisa direncanakan</option>
+          <option value="segera">Tenggat ≤ 60 hari</option>
+          <option value="jadwal">Jadwal belum pasti</option>
+          <option value="saved">Yang kusimpan</option>
+        </select></div>
+      <div class="fld"><label for="fSort">Urutkan</label>
+        <select id="fSort">
+          <option value="deadline">Tenggat terdekat</option>
+          <option value="name">Nama A–Z</option>
+          <option value="new">Terbaru ditambahkan</option>
+        </select></div>
+      <div class="fld"><label aria-hidden="true">&nbsp;</label>
+        <button class="btn" id="btnIcs" type="button">↓ Ekspor .ics</button></div>
+    </div>
+  </div>
+
+  <p class="resultline" id="resultLine" role="status"></p>
+
+  <main id="listView">
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <section id="calView" style="display:none" aria-label="Kalender tenggat">
+    <div class="calhead">
+      <h2 id="calTitle"></h2>
+      <div class="nav">
+        <button type="button" id="prevM" aria-label="Bulan sebelumnya">‹</button>
+        <button type="button" id="todayM" aria-label="Kembali ke bulan ini">Hari ini</button>
+        <button type="button" id="nextM" aria-label="Bulan berikutnya">›</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="calnote" id="calNote"></p>
+    <div class="legend">
+      <span><i class="g"></i>Pemerintah</span>
+      <span><i class="a"></i>Swasta</span>
+      <span><i class="s"></i>Exchange</span>
+      <span><i></i>Lainnya / fellowship / pelatihan</span>
+      <span>Pita hijau = jendela perkiraan · klik tanggal bertanda untuk ke detail</span>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Sumber data</h3>
+    <ul id="sourceList"></ul>
+    <p class="note"><b>Disclaimer:</b> Situs ini agregator kurasi, bukan situs resmi penyelenggara. Tanggal bertanda <i>perkiraan</i> atau <i>perlu dicek</i> belum dipastikan di sumber resmi tahun berjalan — selalu verifikasi syarat, jadwal, dan tautan pendaftaran di situs resmi penyelenggara sebelum menyiapkan berkas atau membayar apa pun.</p>
+    <p id="footChecked"></p>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="xbtn" id="mClose" type="button" aria-label="Tutup">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const DATA = window.BEASISWA || [];
+const META = window.BEASISWA_META || { checked: '', sources: [] };
+const MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MON_S = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const DOW = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseD = (s) => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const daysTo = (s) => Math.round((parseD(s) - today()) / 86400000);
+const fmt = (s) => { const x = parseD(s); return x.getDate() + ' ' + MON_S[x.getMonth()] + ' ' + x.getFullYear(); };
+const key = (x) => x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
+const sortDate = (s) => s.deadline || s.to || s.from || '9999-12-31';
+const addedFresh = (s) => !!s.added && daysTo(s.added) >= -14;
+const ENG_LABEL = { none:'Tidak perlu tes', itp:'TOEFL ITP', ibt:'TOEFL iBT', det:'IELTS/DET/iBT', unknown:'Lihat syarat resmi' };
+const CONF_LABEL = { pasti:'terverifikasi', 'perlu-cek':'perlu dicek', perkiraan:'perkiraan', 'belum-diumumkan':'belum diumumkan' };
+
+function statusOf(s){
+  if (s.deadline){
+    const n = daysTo(s.deadline);
+    if (n < 0) return 'tutup';
+    if (n <= 60) return 'segera';
+    return 'buka';
+  }
+  if (s.confidence === 'perkiraan' || s.confidence === 'belum-diumumkan') return 'perkiraan';
+  return 'buka';
+}
+function leftLabel(s){
+  if (!s.deadline) return { t:'tanggal belum pasti', cls:'' };
+  const n = daysTo(s.deadline);
+  if (n < 0) return { t:'sudah lewat ' + (-n) + ' hari', cls:'over' };
+  if (n === 0) return { t:'hari ini — kejar!', cls:'hot' };
+  return { t:'dalam ' + n + ' hari', cls: n <= 30 ? 'hot' : '' };
+}
+
+/* bookmark */
+const STORE = 'beasiswa_publik_v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e){ saved = {}; }
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){} };
+
+/* filter state */
+const F = { q:'', jenjang:'all', kategori:'all', status:'all', sort:'deadline', view:'list' };
+function visible(s){
+  const hay = [s.name, s.org, s.desc, s.benefit, s.jenjang, s.scope, (s.req||[]).join(' ')].join(' ').toLowerCase();
+  if (F.q && !hay.includes(F.q)) return false;
+  if (F.jenjang !== 'all' && s.jenjangKey !== F.jenjang) return false;
+  if (F.kategori !== 'all' && s.kategori !== F.kategori) return false;
+  const st = statusOf(s);
+  if (F.status === 'bisa' && !(st === 'buka' || st === 'segera' || st === 'perkiraan')) return false;
+  if (F.status === 'segera') return !!s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60;
+  if (F.status === 'jadwal') return s.confidence === 'perkiraan' || s.confidence === 'belum-diumumkan' || !s.deadline;
+  if (F.status === 'saved') return !!saved[s.id];
+  return true;
+}
+function sorted(list){
+  const arr = list.slice();
+  if (F.sort === 'name') arr.sort((a,b) => a.name.localeCompare(b.name,'id'));
+  else if (F.sort === 'new') arr.sort((a,b) => String(b.added||'').localeCompare(String(a.added||'')));
+  else arr.sort((a,b) => sortDate(a).localeCompare(sortDate(b)) || a.name.localeCompare(b.name,'id'));
+  return arr;
+}
+
+function renderStats(){
+  const near = DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60).length;
+  const open = DATA.filter(s => { const st = statusOf(s); return st === 'buka' || st === 'segera'; }).length;
+  const soon = DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0).sort((a,b) => daysTo(a.deadline)-daysTo(b.deadline))[0];
+  $('stats').innerHTML =
+    '<span class="stat"><b>' + DATA.length + '</b> program terkurasi</span>' +
+    '<span class="stat"><b>' + open + '</b> berstatus buka/segera</span>' +
+    '<span class="stat hot"><b>' + near + '</b> tenggat ≤ 60 hari</span>' +
+    (soon ? '<span class="stat">Terdekat: <b>' + esc(soon.name.split('—')[0].trim()) + '</b> · ' + daysTo(soon.deadline) + ' hari</span>' : '') +
+    '<span class="stat">Terakhir diperiksa <b>' + esc(META.checked || '-') + '</b></span>';
+}
+
+function renderList(){
+  const items = sorted(DATA.filter(visible));
+  $('resultLine').innerHTML = 'Menampilkan <b>' + items.length + '</b> dari ' + DATA.length + ' program' +
+    (F.q ? ' untuk “<b>' + esc(F.q) + '</b>”' : '') + ' · ' + Object.keys(saved).filter(k => saved[k]).length + ' tersimpan di perangkat ini.';
+  if (!items.length){
+    $('cards').innerHTML = '<div class="empty">Tidak ada program yang cocok dengan pencarian/filter ini.<br>Coba longgarkan filter jenjang atau statusnya.</div>';
+    return;
+  }
+  $('cards').innerHTML = items.map(s => {
+    const st = statusOf(s);
+    const stLabel = { buka:'Buka', segera:'Segera', perkiraan:'Belum pasti', tutup:'Tutup' }[st];
+    const left = leftLabel(s);
+    const isSaved = !!saved[s.id];
+    return '<article class="card' + (isSaved ? ' saved' : '') + '" data-card="' + esc(s.id) + '">' +
+      '<div class="pillrow"><span class="pill ' + st + '">' + stLabel + '</span>' +
+      '<span class="pill conf">' + esc(CONF_LABEL[s.confidence] || s.confidence) + '</span>' +
+      (addedFresh(s) ? '<span class="newtag">baru</span>' : '') + '</div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<div class="org">' + esc(s.org) + '</div>' +
+      '<div><span class="dl"><b>' + esc(s.deadlineLabel || fmt(sortDate(s))) + '</b></span> ' +
+      '<span class="left-days ' + left.cls + '">' + esc(left.t) + '</span></div>' +
+      '<div class="meta"><span>Jenjang <b>' + esc(s.jenjang) + '</b></span><span>Lokasi <b>' + esc(s.scope) + '</b></span>' +
+      '<span>Dana <b>' + esc(s.dana || '-') + '</b></span>' +
+      '<span>Bahasa Inggris <b>' + esc(ENG_LABEL[s.english] || s.english || '-') + '</b></span>' +
+      (s.effort ? '<span>Birokrasi <b>' + s.effort + '/5</b></span>' : '') + '</div>' +
+      '<p class="desc">' + esc(s.desc || '') + '</p>' +
+      '<p class="benefit"><b>Manfaat:</b> ' + esc(s.benefit || '') + '</p>' +
+      '<div class="actions">' +
+        '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">Daftar / resmi ↗</a>' +
+        '<button type="button" class="ghost" data-detail="' + esc(s.id) + '">Detail &amp; syarat</button>' +
+        '<button type="button" class="ghost' + (isSaved ? ' on' : '') + '" data-save="' + esc(s.id) + '" aria-pressed="' + isSaved + '">' + (isSaved ? '✓ Tersimpan' : 'Simpan') + '</button>' +
+      '</div></article>';
+  }).join('');
+  $('cards').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(b.dataset.detail));
+  $('cards').querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
+    const id = b.dataset.save;
+    saved[id] = !saved[id]; if (!saved[id]) delete saved[id];
+    persist(); renderList();
+  });
+}
+function openDetail(id){
+  const s = DATA.find(x => x.id === id); if (!s) return;
+  const st = statusOf(s); const left = leftLabel(s);
+  const stLabel = { buka:'Buka', segera:'Segera', perkiraan:'Belum pasti', tutup:'Tutup' }[st];
+  $('mBody').innerHTML =
+    '<div class="pillrow"><span class="pill ' + st + '">' + stLabel + '</span>' +
+    '<span class="pill conf">' + esc(CONF_LABEL[s.confidence] || s.confidence) + '</span>' +
+    (addedFresh(s) ? '<span class="newtag">baru</span>' : '') + '</div>' +
+    '<h2 id="mTitle">' + esc(s.name) + '</h2>' +
+    '<p class="org2">' + esc(s.org) + ' · ' + esc(s.deadlineLabel || '') + ' · <span class="left-days ' + left.cls + '">' + esc(left.t) + '</span></p>' +
+    '<p>' + esc(s.desc || '') + '</p>' +
+    '<h4>Manfaat</h4><p>' + esc(s.benefit || '-') + '</p>' +
+    '<h4>Syarat &amp; berkas</h4><ul>' + (s.req || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+    (s.note ? '<h4>Catatan</h4><p>' + esc(s.note) + '</p>' : '') +
+    '<div class="provenance">Sumber: <b>' + esc(s.source || '-') + '</b> · Terakhir diperiksa: <b>' + esc(s.checked || '-') + '</b>' +
+    '<br>Jenjang: ' + esc(s.jenjang) + ' · Lokasi: ' + esc(s.scope) + ' · Dana: ' + esc(s.dana || '-') +
+    ' · Bahasa Inggris: ' + esc(ENG_LABEL[s.english] || s.english || '-') + (s.effort ? ' · Birokrasi: ' + s.effort + '/5' : '') + '</div>' +
+    '<div class="actions">' +
+      '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">Buka pendaftaran resmi ↗</a>' +
+      (s.info && s.info !== s.link ? '<a class="ghost" href="' + esc(s.info) + '" target="_blank" rel="noopener">Info / sumber ↗</a>' : '') +
+      '<button type="button" class="ghost' + (saved[s.id] ? ' on' : '') + '" id="mSave">' + (saved[s.id] ? '✓ Tersimpan' : 'Simpan') + '</button>' +
+    '</div>';
+  $('mSave').onclick = () => { saved[s.id] = !saved[s.id]; if (!saved[s.id]) delete saved[s.id]; persist(); renderList(); openDetail(id); };
+  $('backdrop').classList.add('open');
+  $('mClose').focus();
+}
+function closeDetail(){ $('backdrop').classList.remove('open'); }
+$('mClose').onclick = closeDetail;
+$('backdrop').addEventListener('click', (e) => { if (e.target === $('backdrop')) closeDetail(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+
+function jumpTo(id){
+  setView('list');
+  const el = document.querySelector('[data-card="' + id + '"]');
+  if (el){ el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
+}
+
+/* calendar */
+let cur = new Date(today().getFullYear(), today().getMonth(), 1);
+(function openUsefulMonth(){
+  const mStart = key(new Date(cur.getFullYear(), cur.getMonth(), 1));
+  const mEnd = key(new Date(cur.getFullYear(), cur.getMonth()+1, 0));
+  const hasAny = DATA.some(s => s.deadline ? (s.deadline >= mStart && s.deadline <= mEnd) : (s.from && s.to && s.from <= mEnd && s.to >= mStart));
+  if (hasAny) return;
+  const next = DATA.filter(s => sortDate(s) > mEnd).sort((a,b) => sortDate(a).localeCompare(sortDate(b)))[0];
+  if (next){ const t = parseD(sortDate(next)); cur = new Date(t.getFullYear(), t.getMonth(), 1); }
+})();
+function renderCal(){
+  $('calTitle').textContent = MON[cur.getMonth()] + ' ' + cur.getFullYear();
+  const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
+  const startDow = (first.getDay() + 6) % 7;
+  const daysIn = new Date(cur.getFullYear(), cur.getMonth()+1, 0).getDate();
+  const prevDays = new Date(cur.getFullYear(), cur.getMonth(), 0).getDate();
+  let cells = DOW.map(x => '<div class="dow">' + x + '</div>').join('');
+  for (let i = startDow - 1; i >= 0; i--) cells += '<div class="day void"><div class="num">' + (prevDays - i) + '</div></div>';
+  const tKey = key(today());
+  for (let day = 1; day <= daysIn; day++){
+    const date = new Date(cur.getFullYear(), cur.getMonth(), day); const k = key(date);
+    const exact = DATA.filter(s => s.deadline === k && visible(s));
+    const inwin = DATA.filter(s => !s.deadline && s.from && s.to && k >= s.from && k <= s.to && visible(s));
+    let cls = 'day';
+    if (k === tKey) cls += ' today';
+    if (inwin.length) cls += ' inwin';
+    if (exact.length) cls += ' has';
+    const dots = exact.map(s => '<span class="mk ' + esc(s.kategori) + '"></span>').join('');
+    const winStart = inwin.filter(s => s.from === k);
+    const raw = exact.length ? exact[0].name : winStart.length ? winStart[0].name + ' ↓' : '';
+    const tag = raw.length > 24 ? raw.slice(0, 22) + '…' : raw;
+    const target = exact.length ? exact[0].id : inwin.length ? inwin[0].id : '';
+    cells += '<div class="' + cls + '"' + (target ? ' data-jump="' + esc(target) + '"' : '') + '>' +
+      '<div class="num">' + day + '</div>' + (dots ? '<div class="marks">' + dots + '</div>' : '') +
+      (tag ? '<div class="tag">' + esc(tag) + '</div>' : '') + '</div>';
+  }
+  const rest = (7 - ((startDow + daysIn) % 7)) % 7;
+  for (let i = 1; i <= rest; i++) cells += '<div class="day void"><div class="num">' + i + '</div></div>';
+  $('grid').innerHTML = cells;
+  $('grid').querySelectorAll('.day[data-jump]').forEach(el => el.onclick = () => jumpTo(el.dataset.jump));
+  const mStart = key(new Date(cur.getFullYear(), cur.getMonth(), 1));
+  const mEnd = key(new Date(cur.getFullYear(), cur.getMonth()+1, 0));
+  const hasAny = DATA.some(s => s.deadline ? (s.deadline >= mStart && s.deadline <= mEnd) : (s.from && s.to && s.from <= mEnd && s.to >= mStart));
+  $('calNote').textContent = hasAny
+    ? 'Klik tanggal bertanda untuk lompat ke detail programnya.'
+    : 'Tidak ada tenggat pada bulan ini — maju ke bulan berikutnya untuk melihat jadwal terdekat.';
+}
+
+/* ICS export (tenggat pasti di masa depan) */
+function downloadIcs(){
+  const pad = (n) => String(n).padStart(2,'0');
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const escICS = (t) => String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  let ev = '';
+  DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0).forEach(s => {
+    const d1 = s.deadline.replace(/-/g,'');
+    const nxt = parseD(s.deadline); nxt.setDate(nxt.getDate()+1);
+    const d2 = nxt.getFullYear() + pad(nxt.getMonth()+1) + pad(nxt.getDate());
+    ev += ['BEGIN:VEVENT','UID:' + s.id + '@beasiswa-publik','DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + d1,'DTEND;VALUE=DATE:' + d2,
+      'SUMMARY:' + escICS('Deadline ' + s.name),
+      'DESCRIPTION:' + escICS((s.benefit || '') + ' — ' + (s.link || '')),
+      'URL:' + (s.link || ''),
+      'BEGIN:VALARM','TRIGGER:-P14D','ACTION:DISPLAY','DESCRIPTION:' + escICS('14 hari lagi: ' + s.name),'END:VALARM',
+      'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:' + escICS('3 hari lagi: ' + s.name),'END:VALARM','END:VEVENT'].join('\r\n') + '\r\n';
+  });
+  const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//beasiswa-publik//ID\r\nCALSCALE:GREGORIAN\r\n' + ev + 'END:VCALENDAR\r\n';
+  const blob = new Blob([ics], { type:'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'tenggat-beasiswa-publik.ics'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* wiring */
+function setView(v){
+  F.view = v;
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  $('calView').style.display = v === 'cal' ? '' : 'none';
+  $('listView').style.display = v === 'cal' ? 'none' : '';
+  if (v === 'cal') renderCal();
+}
+function refresh(){ renderList(); if (F.view === 'cal') renderCal(); }
+let debounce = null;
+$('q').addEventListener('input', (e) => { clearTimeout(debounce); debounce = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); refresh(); }, 120); });
+$('fJenjang').onchange = (e) => { F.jenjang = e.target.value; refresh(); };
+$('fKategori').onchange = (e) => { F.kategori = e.target.value; refresh(); };
+$('fStatus').onchange = (e) => { F.status = e.target.value; refresh(); };
+$('fSort').onchange = (e) => { F.sort = e.target.value; refresh(); };
+$('viewSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
+$('prevM').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
+$('nextM').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
+$('todayM').onclick = () => { cur = new Date(today().getFullYear(), today().getMonth(), 1); renderCal(); };
+$('btnIcs').onclick = downloadIcs;
+
+$('sourceList').innerHTML = (META.sources || []).map(s =>
+  '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : '<b>' + esc(s.name) + '</b>') +
+  (s.note ? ' — ' + esc(s.note) : '') + '</li>').join('');
+$('footChecked').textContent = 'Data terakhir diperiksa ' + (META.checked || '-') + '. Entri bertanda baru ditambahkan dalam 14 hari terakhir.';
+
+renderStats(); renderList();
+</script>
+</body>
+</html>

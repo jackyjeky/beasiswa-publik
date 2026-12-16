@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Ambil DRAFT daftar beasiswa dari listing INDBeasiswa (indbeasiswa.com).
+
+Keluaran: JSON berisi fakta kartu listing saja (judul, penyelenggara,
+jenjang, lokasi, deadline, URL detail). Draft ini TIDAK otomatis terbit:
+kurasi manual wajib membuat ringkasan sendiri, memetakan jenjang/kategori,
+dan memverifikasi tanggal + link resmi di situs penyelenggara sebelum
+masuk ke data.js.
+
+API REST WordPress situs ini menolak akses publik (401), jadi yang dibaca
+adalah halaman listing HTML ?paged=N. Tiap kartu listing berbentuk
+<article class="beasiswa-card"> dengan h3.beasiswa-title, atribut
+data-deadline-date, dan div beasiswa-penyelenggara/-lokasi/-jenjang/-deadline.
+
+Contoh:
+    python tools/scrape_indbeasiswa.py --pages 3
+    python tools/scrape_indbeasiswa.py --pages 1 --out data/contoh.json
+"""
+import argparse
+import html as htmlmod
+import json
+import re
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+BASE = "https://indbeasiswa.com"
+UA = ("Mozilla/5.0 (compatible; beasiswa-publik-curator/1.0; "
+      "+https://github.com/jackyjeky/beasiswa-publik)")
+CARD_RE = re.compile(r'<article[^>]*class="[^"]*beasiswa-card[^"]*"[^>]*>(.*?)</article>', re.S | re.I)
+TITLE_RE = re.compile(r'<h3[^>]*class="[^"]*beasiswa-title[^"]*"[^>]*>(.*?)</h3>', re.S | re.I)
+DETAIL_RE = re.compile(r'href="(https://indbeasiswa\.com/([a-z0-9][a-z0-9\-]*)/)"', re.I)
+DATE_ATTR_RE = re.compile(r'data-deadline-date="(\d{4}-\d{2}-\d{2})"')
+FIELD_RES = {
+    "org": re.compile(r'class="[^"]*beasiswa-penyelenggara[^"]*"[^>]*>(.*?)</div>', re.S | re.I),
+    "lokasi": re.compile(r'class="[^"]*beasiswa-lokasi[^"]*"[^>]*>(.*?)</div>', re.S | re.I),
+    "jenjang": re.compile(r'class="[^"]*beasiswa-jenjang[^"]*"[^>]*>(.*?)</div>', re.S | re.I),
+    "deadline_raw": re.compile(r'class="[^"]*beasiswa-deadline[^"]*"[^>]*>(.*?)</div>', re.S | re.I),
+}
+EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF☀-➿\ufe0f]")
+
+
+def fetch(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def clean(fragment: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", fragment)
+    text = htmlmod.unescape(text)
+    text = EMOJI_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def first_field(pattern, block: str) -> str:
+    m = pattern.search(block)
+    return clean(m.group(1)) if m else ""
+
+
+def parse_listing(page_html: str, today_iso: str):
+    found = {}
+    for block in CARD_RE.findall(page_html):
+        title = first_field(TITLE_RE, block)
+        detail = DETAIL_RE.search(block)
+        date_m = DATE_ATTR_RE.search(block)
+        if not title or not detail or not date_m:
+            continue
+        url, slug = detail.group(1), detail.group(2)
+        jenjang = first_field(FIELD_RES["jenjang"], block)
+        jenjang = re.sub(r"^Jenjang:\s*", "", jenjang).strip()
+        deadline_iso = date_m.group(1)
+        found[slug] = {
+            "slug": slug,
+            "title": title,
+            "org": first_field(FIELD_RES["org"], block),
+            "jenjang": jenjang,
+            "lokasi": first_field(FIELD_RES["lokasi"], block),
+            "detail_url": url,
+            "deadline": deadline_iso,
+            "deadline_raw": first_field(FIELD_RES["deadline_raw"], block),
+            "expired_as_of_check": deadline_iso < today_iso,
+            "confidence": "perlu-cek",
+            "source": "INDBeasiswa (listing) — verifikasi di situs resmi penyelenggara",
+            "checked": today_iso,
+            "status": "draft — belum dikurasi, jangan terbitkan apa adanya",
+        }
+    return found
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pages", type=int, default=3, help="jumlah halaman listing (default 3)")
+    ap.add_argument("--out", default="data/indbeasiswa-draft.json", help="berkas JSON keluaran")
+    args = ap.parse_args()
+
+    today_iso = date.today().isoformat()
+    merged = {}
+    for page in range(1, args.pages + 1):
+        url = BASE + "/" if page == 1 else f"{BASE}/?paged={page}"
+        print(f"mengambil {url}")
+        merged.update(parse_listing(fetch(url), today_iso))
+
+    items = sorted(merged.values(), key=lambda x: (x["deadline"], x["slug"]))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({
+        "generated": today_iso,
+        "count": len(items),
+        "items": items,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    live = sum(1 for i in items if not i["expired_as_of_check"])
+    print(f"selesai: {len(items)} draft ({live} deadline masih di depan) -> {out}")
+
+
+if __name__ == "__main__":
+    main()

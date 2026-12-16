@@ -456,7 +456,7 @@ window.BEASISWA = [
       "Ber-KTP/KK DKI dan terdata DTKS sesuai ketentuan Pemprov DKI tahun berjalan"
     ],
     "note": "Portal KJMU sendiri pembuka tahapan; pendaftaran KJMU dibuka dalam dua tahap setiap tahun menurut laman Pemprov DKI.",
-    "link": "https://kampus.codira.id/kjmu",
+    "link": "https://disdik.jakarta.go.id/berita/pendataan-kjmu-tahap-ii-tahun-2026-resmi-dibuka",
     "info": "https://kampus.codira.id/kjmu",
     "source": "Pameran Kampus · Pemprov DKI Jakarta",
     "checked": "2026-11-13",
@@ -491,7 +491,7 @@ window.BEASISWA = [
       "Syarat mengikuti pengumuman Pertamina Foundation tahun berjalan"
     ],
     "note": "Nominal tidak dicantumkan di halaman resmi (dicek November 2026). Jadwal 2027 belum diumumkan.",
-    "link": "https://kampus.codira.id/beasiswa-pertamina",
+    "link": "https://www.pertaminafoundation.org/",
     "info": "https://kampus.codira.id/beasiswa-pertamina",
     "source": "Pameran Kampus · Pertamina Foundation",
     "checked": "2026-11-13",
@@ -529,7 +529,7 @@ window.BEASISWA = [
       "Syarat mengikuti pedoman BPI per skema tahun berjalan"
     ],
     "note": "Linimasa resmi 2026 hanya memberi tanggal pendaftaran; tahap seleksi/pengumuman disebut akan diinformasikan di laman beasiswa.",
-    "link": "https://kampus.codira.id/beasiswa-bpi",
+    "link": "https://beasiswa.kemendikdasmen.go.id/pendaftaran/login",
     "info": "https://kampus.codira.id/beasiswa-bpi",
     "source": "Pameran Kampus · Puslapdik",
     "checked": "2026-11-13",
@@ -603,7 +603,7 @@ window.BEASISWA = [
       "Syarat mengikuti pedoman BIB per skema tahun berjalan"
     ],
     "note": "Tanggal tahap seleksi 2026 diambil sebelum perpanjangan pendaftaran, tahap sesudah pendaftaran mungkin sedikit bergeser.",
-    "link": "https://kampus.codira.id/beasiswa-bib",
+    "link": "https://pendaftaran-beasiswa.kemenag.go.id/",
     "info": "https://kampus.codira.id/beasiswa-bib",
     "source": "Pameran Kampus · Kemenag-LPDP",
     "checked": "2026-11-13",
@@ -641,7 +641,7 @@ window.BEASISWA = [
       "Warga Kaltim sesuai ketentuan juknis Gratispol tahun berjalan"
     ],
     "note": "Portal resmi tidak memuat tabel jadwal pendaftaran; pendaftaran/lapor diri dibuka bertahap per kategori dan hasil diumumkan di portal.",
-    "link": "https://kampus.codira.id/beasiswa-gratispol",
+    "link": "https://gratispol.kaltimprov.go.id/",
     "info": "https://kampus.codira.id/beasiswa-gratispol",
     "source": "Pameran Kampus · Pemprov Kaltim",
     "checked": "2026-11-13",
@@ -1048,8 +1048,8 @@ window.BEASISWA = [
       "Lulusan S1 (syarat program rinci mengikuti pengumuman resmi)",
       "Kemampuan Bahasa Inggris yang baik; kesiapan belajar dengan pengantar utama Bahasa Arab"
     ],
-    "note": "Info dihimpun dari INDBeasiswa — tautan pendaftaran resmi tercantum di halaman sumber; verifikasi skema (termasuk Tamim Scholarship), cakupan, dan tenggat di situs resmi Doha Institute sebelum mendaftar.",
-    "link": "https://indbeasiswa.com/beasiswa-s2-qatar-doha-institute/",
+    "note": "Situs resmi Doha Institute memblokir akses bot saat diverifikasi (16 Des 2026) — buka langsung di browser dan verifikasi program S2, skema Tamim, serta tenggat di sana. Info awal dari INDBeasiswa.",
+    "link": "https://www.dohainstitute.edu.qa/",
     "info": "https://indbeasiswa.com/beasiswa-s2-qatar-doha-institute/",
     "source": "INDBeasiswa (media info) — verifikasi di Doha Institute",
     "checked": "2026-12-16",
@@ -1487,7 +1487,7 @@ window.BEASISWA = [
       "Syarat & berkas mengikuti pengumuman resmi penyelenggara (detail via kalender Luarkampus)"
     ],
     "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
-    "link": "https://luarkampus.id/beasiswa/3021",
+    "link": "https://www.astra.co.id/",
     "info": "https://luarkampus.id/beasiswa",
     "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
     "checked": "2026-12-16",
@@ -1521,7 +1521,7 @@ window.BEASISWA = [
       "Syarat & berkas mengikuti pengumuman resmi penyelenggara (detail via kalender Luarkampus)"
     ],
     "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
-    "link": "https://luarkampus.id/beasiswa/3020",
+    "link": "https://www.cakrawala.ac.id/",
     "info": "https://luarkampus.id/beasiswa",
     "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
     "checked": "2026-12-16",
@@ -1555,7 +1555,7 @@ window.BEASISWA = [
       "Syarat & berkas mengikuti pengumuman resmi INDEF/Universitas Paramadina (detail via kalender Luarkampus)"
     ],
     "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
-    "link": "https://luarkampus.id/beasiswa/3019",
+    "link": "https://www.paramadina.ac.id/",
     "info": "https://luarkampus.id/beasiswa",
     "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
     "checked": "2026-12-16",

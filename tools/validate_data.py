@@ -94,6 +94,10 @@ def main():
             v = s.get(f) or ""
             if not v.startswith("https://"):
                 errors.append(f"{label}.{f}: harus URL https://, dapat {v!r}")
+        # CTA utama (link) dilarang ke agregator pihak ketiga — itu info sekunder
+        link_host = re.sub(r"^https://([^/]+).*$", r"\1", s.get("link") or "")
+        if re.search(r"(codira\.id|indbeasiswa\.com|luarkampus\.id|schoters\.com)$", link_host) or link_host == "s.id":
+            errors.append(f"{label}.link: CTA utama tidak boleh ke agregator ({link_host}) — taruh di info")
 
     if errors:
         print(f"VALIDASI GAGAL ({len(errors)} masalah):")

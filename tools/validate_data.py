@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_JS = ROOT / "data.js"
 
 JENJANG_ENUM = {"calon", "sma", "diploma", "s1", "s2", "s3", "umum"}
-KATEGORI_ENUM = {"pemerintah", "swasta", "kampus", "exchange", "afirmasi", "fellowship", "pelatihan"}
+KATEGORI_ENUM = {"pemerintah", "swasta", "kampus", "exchange", "afirmasi", "fellowship", "pelatihan", "magang"}
 CONF_ENUM = {"pasti", "perlu-cek", "perkiraan", "belum-diumumkan"}
 ENGLISH_ENUM = {"none", "itp", "ibt", "det", "unknown"}
 DANA_ENUM = {"penuh", "parsial", "gratis"}

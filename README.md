@@ -1,6 +1,6 @@
 # Beasiswa Publik
 
-Direktori pencarian beasiswa Indonesia untuk umum — 33 program terkurasi lengkap dengan syarat, manfaat, tenggat, dan tautan resmi penyelenggara. Saring berdasarkan jenjang, kategori, wilayah, bahasa Inggris, dan pendanaan; simpan yang diminati; pantau tenggatnya lewat linimasa dan kalender.
+Direktori pencarian beasiswa Indonesia untuk umum — 45 program dan jalur magang terkurasi lengkap dengan syarat, manfaat, tenggat, dan tautan resmi penyelenggara. Saring berdasarkan jenjang, kategori, wilayah, bahasa Inggris, dan pendanaan; simpan yang diminati; pantau tenggatnya lewat linimasa dan kalender.
 
 **Versi live:** https://jackyjeky.github.io/beasiswa-publik/
 
@@ -30,6 +30,8 @@ Pelajar SMP/SMA, mahasiswa, guru, dan profesional Indonesia yang mencari beasisw
 - Situs resmi penyelenggara / pengumuman kampus (sumber utama tanggal & syarat).
 - [Pameran Kampus](https://kampus.codira.id/beasiswa) — 737 beasiswa di 145 PTN, dihimpun 12–13 November 2026.
 - [INDBeasiswa](https://indbeasiswa.com) — media info beasiswa sejak 2015 (1.298 posting). Dipakai sebagai petunjuk program terbaru; entri dari sana bertanda `perlu-cek` sampai diverifikasi ke situs resmi. Draftnya diambil dengan `python tools/scrape_indbeasiswa.py --pages 3` lalu dikurasi manual — tidak pernah terbit otomatis.
+- [SatuBeasiswa](https://satubeasiswa.kemdiktisaintek.go.id/) — portal resmi Kemdiktisaintek yang menghimpun ribuan peluang beasiswa terverifikasi (dipakai sebagai peta sumber).
+- Kalender [Luarkampus](https://luarkampus.id/beasiswa) dan penelusuran Google ke situs resmi — termasuk beasiswa pemerintah luar negeri (Australia Awards, GKS Korea, Stipendium Hungaricum, Türkiye Scholarships, LPDP) dan jalur magang resmi (Maganghub Kemnaker, MAGENTA BUMN, MASADAGRI Kemendagri, Lentera PANRB).
 - Kurasi manual terjadwal (lihat `PROTOCOL.md`). Watcher GitHub Actions memeriksa tautan mati, kandidat baru, dan entri basi — hasilnya masuk sebagai Issue, bukan perubahan data.
 
 Data ada di `data.js` (`window.BEASISWA`, skema eksplisit: `jenjangKeys[]`, `wilayahKeys[]`, `danaKey`, `checked` ISO) supaya halaman tetap jalan offline. `checked` ditampilkan di kartu sebagai "Dicek sekian hari lalu".

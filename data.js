@@ -35,6 +35,20 @@ window.BEASISWA_META = {
       "name": "INDBeasiswa (indbeasiswa.com)",
       "url": "https://indbeasiswa.com",
       "note": "Media info beasiswa sejak 2015; 1.298 posting per 16 Desember 2026. Dipakai sebagai petunjuk: tanggal dari situ = perlu-cek, wajib verifikasi di situs resmi penyelenggara"
+    },
+    {
+      "name": "SatuBeasiswa (Kemdiktisaintek)",
+      "url": "https://satubeasiswa.kemdiktisaintek.go.id/",
+      "note": "Portal resmi pemerintah untuk ribuan peluang beasiswa terverifikasi (peta sumber, bukan entri katalog)"
+    },
+    {
+      "name": "Luarkampus — Kalender Beasiswa",
+      "url": "https://luarkampus.id/beasiswa",
+      "note": "Kalender bulanan (Yayasan Astra, Cakrawala Creator, Doktoral INDEF-Paramadina bersumber dari sini; status perlu-cek)"
+    },
+    {
+      "name": "Situs resmi pemerintah pemberi beasiswa",
+      "note": "Australia Awards, GKS Korea, Stipendium Hungaricum, Türkiye Scholarships & LPDP diverifikasi langsung dari situs resmi penyelenggara"
     }
   ]
 };
@@ -1253,6 +1267,442 @@ window.BEASISWA = [
     "link": "https://web.icdf.org.tw/ICDF_TSP/WelcomeStart.aspx",
     "info": "https://indbeasiswa.com/beasiswa-taiwan-icdf/",
     "source": "INDBeasiswa · TaiwanICDF (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "australia-awards-2028",
+    "name": "Australia Awards Scholarships 2028 (S2/S3 Australia)",
+    "org": "Pemerintah Australia",
+    "jenjang": "S2 & S3 (PhD and Masters Awards)",
+    "jenjangKeys": [
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Australia",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa penuh (entitlement resmi)",
+    "danaKey": "penuh",
+    "deadline": "2027-04-28",
+    "from": null,
+    "to": null,
+    "deadlineLabel": "28 Apr 2027, 11.00 WIB",
+    "confidence": "pasti",
+    "benefit": "Beasiswa bergengsi Pemerintah Australia untuk studi S2/S3 di Australia (komponen entitlement mengikuti halaman resmi)",
+    "effort": 5,
+    "english": "unknown",
+    "desc": "Australia Awards in Indonesia: beasiswa S2/S3 untuk calon pemimpin Indonesia. Pendaftaran untuk studi mulai 2028 dibuka 1 Februari 2027 dan ditutup 28 April 2027 pukul 11.00 WIB.",
+    "req": [
+      "Memenuhi general requirements Indonesia (cek halaman How to Apply resmi)",
+      "Prioritas bidang studi & dokumen pendukung mengikuti pengumuman resmi"
+    ],
+    "note": "Tanggal buka/tutup dari halaman Important Dates resmi Australia Awards Indonesia (dicek 16 Des 2026).",
+    "link": "https://australiaawardsindonesia.org/content/1000375/12/australia-awards-application-form?sub=true",
+    "info": "https://australiaawardsindonesia.org/content/31/12/important-dates?sub=true",
+    "source": "Situs resmi Australia Awards Indonesia",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "gks-korea-2027",
+    "name": "Global Korea Scholarship (GKS) 2027 — Korea Selatan",
+    "org": "NIIED · Pemerintah Korea",
+    "jenjang": "Associate, S1, S2, S3 (semua jalur)",
+    "jenjangKeys": [
+      "calon",
+      "diploma",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Korea Selatan",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa pemerintah (komponen mengikuti pedoman GKS)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": "2027-02-01",
+    "to": "2027-03-31",
+    "deadlineLabel": "Perkiraan Feb–Mar 2027 (jalur kedutaan)",
+    "confidence": "perkiraan",
+    "benefit": "Program beasiswa bergelar pemerintah Korea untuk mahasiswa internasional (associate/bachelor/master/PhD) — komponen dana mengikuti pedoman GKS resmi",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "GKS adalah program beasiswa bergelar yang diundang pemerintah Korea; pendaftaran melalui kedutaan/universitas dengan periode pengajuan umum Februari–Maret.",
+    "req": [
+      "Kewarganegaraan negara mitra (termasuk Indonesia) sesuai pedoman",
+      "Memenuhi syarat akademik universitas tujuan (cek pedoman GKS resmi)"
+    ],
+    "note": "Pengumuman GKS 2027 per 16 Des 2026 belum terbit saat dicek; jendela Feb–Mar mengikuti periode pengajuan umum di Study in Korea — pantau notice resmi & KBRI Seoul.",
+    "link": "https://www.studyinkorea.go.kr/en/plan/scholarship.do",
+    "info": "https://gks.go.kr",
+    "source": "Study in Korea (situs resmi Pemerintah Korea)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "stipendium-hungaricum-2027",
+    "name": "Stipendium Hungaricum 2027/2028 — Hongaria",
+    "org": "Tempus Public Foundation · Pemerintah Hongaria",
+    "jenjang": "S1, S2, S3 (termasuk one-tier master)",
+    "jenjangKeys": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Hongaria",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa penuh (mengikuti call resmi)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": "2027-01-01",
+    "to": "2027-01-31",
+    "deadlineLabel": "Perkiraan pertengahan Jan 2027 — cek call resmi",
+    "confidence": "perkiraan",
+    "benefit": "Beasiswa penuh Pemerintah Hongaria untuk gelar bachelor/master/one-tier/doctoral di institusi Hongaria (komponen mengikuti call resmi)",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Pendaftaran Stipendium Hungaricum 2027/2028 telah dibuka di sistem aplikasi (diumumkan 15 Des 2026); tenggat aplikasi mengikuti pola tahunan pertengahan Januari.",
+    "req": [
+      "Kewarganegaraan negara mitra termasuk Indonesia (cek daftar program & institusi di sistem aplikasi)",
+      "Syarat akademik & bahasa mengikuti program studi pilihan di call resmi"
+    ],
+    "note": "Sistem aplikasi resmi menyatakan pendaftaran 2027/2028 telah dibuka (15 Des 2026); tanggal tutup persis wajib diverifikasi di call for applications resmi — jendela di sini perkiraan pola tahunan.",
+    "link": "https://apply.stipendiumhungaricum.hu/",
+    "info": "https://stipendiumhungaricum.hu/",
+    "source": "Stipendium Hungaricum / Tempus Public Foundation (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "turkiye-scholarships-2027",
+    "name": "Türkiye Scholarships 2027 — Turki",
+    "org": "YTB · Pemerintah Turki",
+    "jenjang": "Associate, S1, S2, S3 & riset",
+    "jenjangKeys": [
+      "diploma",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Turki",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Penuh (termasuk penempatan universitas)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Pendaftaran 2027 belum dibuka — pantau situs resmi",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa komprehensif Pemerintah Turki: penempatan universitas, dukungan finansial, tunjangan bulanan, akomodasi, asuransi kesehatan, dan tiket pesawat (sesuai program)",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Türkiye Scholarships untuk gelar associate/bachelor/master/PhD dan riset di universitas Turki; pendaftaran online gratis melalui sistem resmi.",
+    "req": [
+      "Kriteria akademik & usia mengikuti jenjang program di pedoman resmi",
+      "Pendaftaran daring gratis melalui sistem resmi Türkiye Scholarships"
+    ],
+    "note": "Sesi aplikasi 2027 belum diumumkan saat dicek (16 Des 2026); sesi sebelumnya umumnya Januari–Februari — pantau turkiyeburslari.gov.tr.",
+    "link": "https://www.turkiyeburslari.gov.tr/",
+    "info": "https://www.turkiyeburslari.gov.tr/",
+    "source": "Türkiye Scholarships (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "lpdp-2027",
+    "name": "Beasiswa LPDP 2027 (S2/S3 Dalam & Luar Negeri)",
+    "org": "LPDP · Kementerian Keuangan RI",
+    "jenjang": "S2, S3",
+    "jenjangKeys": [
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Indonesia & luar negeri",
+    "wilayahKeys": [
+      "dn",
+      "ln"
+    ],
+    "dana": "Penuh (komponen mengikuti pedoman)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": "2027-02-01",
+    "to": "2027-06-30",
+    "deadlineLabel": "Perkiraan Feb–Jun 2027 (2 batch, ikut siklus)",
+    "confidence": "perkiraan",
+    "benefit": "Beasiswa LPDP untuk studi magister/doktor dalam dan luar negeri (komponen dana mengikuti pedoman resmi tahun berjalan)",
+    "effort": 5,
+    "english": "unknown",
+    "desc": "Beasiswa LPDP merupakan program beasiswa bergelar S2/S3 dari dana abadi negara dengan dua gelombang pendaftaran tiap tahun.",
+    "req": [
+      "Syarat umum & khusus per program mengikuti pedoman LPDP tahun berjalan",
+      "Dokumen pendukung (termasuk bukti kemampuan bahasa bila dipersyaratkan pedoman)"
+    ],
+    "note": "Pendaftaran 2027 belum diumumkan saat dicek; jendela Feb–Jun mengikuti pola dua batch siklus sebelumnya — pantau lpdp.kemenkeu.go.id.",
+    "link": "https://lpdp.kemenkeu.go.id/",
+    "info": "https://lpdp.kemenkeu.go.id/",
+    "source": "LPDP (situs resmi) — pola siklus tahun sebelumnya",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "yayasan-astra-kuliah-2026",
+    "name": "Beasiswa Kuliah Yayasan Astra Indonesia",
+    "org": "Yayasan Astra Indonesia",
+    "jenjang": "D3/D4 & gap year",
+    "jenjangKeys": [
+      "calon",
+      "diploma",
+      "s1"
+    ],
+    "kategori": "swasta",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Beasiswa kuliah (cakupan cek penyelenggara)",
+    "danaKey": "parsial",
+    "deadline": "2026-12-31",
+    "from": null,
+    "to": null,
+    "deadlineLabel": "31 Des 2026",
+    "confidence": "perlu-cek",
+    "benefit": "Beasiswa kuliah Yayasan Astra Indonesia untuk jenjang D3/D4 (termasuk lulusan gap year) — cakupan mengikuti pengumuman penyelenggara",
+    "effort": 2,
+    "english": "none",
+    "desc": "Peluang beasiswa kuliah Yayasan Astra Indonesia yang tercatat di kalender Luarkampus dengan pendaftaran 7–31 Desember 2026.",
+    "req": [
+      "Syarat & berkas mengikuti pengumuman resmi penyelenggara (detail via kalender Luarkampus)"
+    ],
+    "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
+    "link": "https://luarkampus.id/beasiswa/3021",
+    "info": "https://luarkampus.id/beasiswa",
+    "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "cakrawala-creator-fellowship-2026",
+    "name": "Cakrawala Creator Fellowship",
+    "org": "Cakrawala (cek penyelenggara di halaman detail)",
+    "jenjang": "S1",
+    "jenjangKeys": [
+      "s1"
+    ],
+    "kategori": "swasta",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Fellowship (cakupan cek penyelenggara)",
+    "danaKey": "parsial",
+    "deadline": "2026-12-31",
+    "from": null,
+    "to": null,
+    "deadlineLabel": "31 Des 2026",
+    "confidence": "perlu-cek",
+    "benefit": "Fellowship kreator Cakrawala untuk mahasiswa S1 — cakupan mengikuti pengumuman penyelenggara",
+    "effort": 2,
+    "english": "unknown",
+    "desc": "Peluang fellowship kreator yang tercatat di kalender Luarkampus dengan pendaftaran 1–31 Desember 2026.",
+    "req": [
+      "Syarat & berkas mengikuti pengumuman resmi penyelenggara (detail via kalender Luarkampus)"
+    ],
+    "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
+    "link": "https://luarkampus.id/beasiswa/3020",
+    "info": "https://luarkampus.id/beasiswa",
+    "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "doktoral-indef-paramadina-2026",
+    "name": "Beasiswa Doktoral INDEF – Universitas Paramadina",
+    "org": "INDEF · Universitas Paramadina",
+    "jenjang": "S3",
+    "jenjangKeys": [
+      "s3"
+    ],
+    "kategori": "kampus",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Beasiswa doktoral (cakupan cek penyelenggara)",
+    "danaKey": "parsial",
+    "deadline": "2026-12-31",
+    "from": null,
+    "to": null,
+    "deadlineLabel": "31 Des 2026",
+    "confidence": "perlu-cek",
+    "benefit": "Kesempatan beasiswa doktoral INDEF bersama Universitas Paramadina — cakupan mengikuti pengumuman penyelenggara",
+    "effort": 3,
+    "english": "unknown",
+    "desc": "Program beasiswa doktoral yang tercatat di kalender Luarkampus dengan pendaftaran 1–31 Desember 2026.",
+    "req": [
+      "Syarat & berkas mengikuti pengumuman resmi INDEF/Universitas Paramadina (detail via kalender Luarkampus)"
+    ],
+    "note": "Sumber listing Luarkampus — halaman detail berada di balik login; verifikasi syarat dan tautan pendaftaran resmi penyelenggara sebelum mendaftar.",
+    "link": "https://luarkampus.id/beasiswa/3019",
+    "info": "https://luarkampus.id/beasiswa",
+    "source": "Luarkampus (kalender) — verifikasi ke penyelenggara",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "maganghub-kemnaker",
+    "name": "Maganghub Kemnaker — Pemagangan Lulusan Perguruan Tinggi",
+    "org": "Kementerian Ketenagakerjaan RI",
+    "jenjang": "Lulusan perguruan tinggi (fresh graduate)",
+    "jenjangKeys": [
+      "umum"
+    ],
+    "kategori": "magang",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Uang saku setara UMK + BPJS + sertifikat BNSP",
+    "danaKey": "parsial",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Batch 3B 2026 tutup 1 Des 2026 — pantau batch berikutnya",
+    "confidence": "belum-diumumkan",
+    "benefit": "Uang saku setara UMK, BPJS, sertifikat resmi Kemnaker, akses sertifikasi BNSP gratis, mentoring praktisi industri — platform resmi Kemnaker untuk 10.000+ perusahaan",
+    "effort": 2,
+    "english": "none",
+    "desc": "Platform resmi Kemnaker yang menghubungkan fresh graduate dengan perusahaan terbaik. Batch 3B 2026: pendaftaran peserta 23 Nov–1 Des 2026, hari pertama magang 14 Des 2026 selama 6 bulan.",
+    "req": [
+      "Lulusan perguruan tinggi (persyaratan per lowongan perusahaan)",
+      "Profil SIAPKerja & pendaftaran melalui MagangHub"
+    ],
+    "note": "Batch 3B 2026 sudah melewati masa pendaftaran peserta saat dicek (16 Des 2026) — entri disimpan sebagai penanda jalur resmi; pantau batch berikutnya di portal.",
+    "link": "https://maganghub.kemnaker.go.id/",
+    "info": "https://maganghub.kemnaker.go.id/",
+    "source": "Kemnaker RI (situs resmi MagangHub)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "magenta-bumn",
+    "name": "MAGENTA — Magang & Karier BUMN",
+    "org": "MAGENTA (BUMN)",
+    "jenjang": "Pelajar, mahasiswa & fresh graduate",
+    "jenjangKeys": [
+      "umum",
+      "diploma",
+      "s1"
+    ],
+    "kategori": "magang",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Uang saku mengikuti posisi BUMN",
+    "danaKey": "parsial",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Lowongan bergulir via portal",
+    "confidence": "belum-diumumkan",
+    "benefit": "Platform resmi pencarian magang dan kerja di perusahaan-perusahaan BUMN dengan sertifikat magang terverifikasi",
+    "effort": 2,
+    "english": "none",
+    "desc": "MAGENTA adalah platform magang dan karier BUMN: peserta melamar lowongan perusahaan BUMN melalui portal, mengikuti seleksi, onboarding course, dan mengunggah laporan magang.",
+    "req": [
+      "Mengikuti alur pendaftaran & seleksi tiap perusahaan BUMN di portal",
+      "Persyaratan khusus mengikuti lowongan yang dilamar"
+    ],
+    "note": "Tidak ada satu tenggat nasional — lowongan BUMN dibuka bergulir; cek status pendaftaran tiap posisi di portal.",
+    "link": "https://www.magentaku.id/",
+    "info": "https://www.magentaku.id/tentang/cara-mendaftar",
+    "source": "MAGENTA BUMN (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "masadagri-kemendagri",
+    "name": "MASADAGRI — Magang Bersama Kemendagri",
+    "org": "Kementerian Dalam Negeri RI",
+    "jenjang": "Mahasiswa (Sarjana/Diploma IV)",
+    "jenjangKeys": [
+      "diploma",
+      "s1"
+    ],
+    "kategori": "magang",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Mengikuti ketentuan portal",
+    "danaKey": "parsial",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Lowongan magang via portal",
+    "confidence": "belum-diumumkan",
+    "benefit": "Pengalaman magang di lingkungan pemerintahan melalui Kementerian Dalam Negeri (posisi mengikuti lowongan portal)",
+    "effort": 2,
+    "english": "none",
+    "desc": "Platform lowongan magang mahasiswa di Kementerian Dalam Negeri beserta alur pendaftarannya.",
+    "req": [
+      "Status mahasiswa sesuai kualifikasi lowongan (filter portal: Sarjana/Diploma IV)",
+      "Mengikuti alur pendaftaran portal MASADAGRI"
+    ],
+    "note": "Lowongan bergulir per posisi; tidak ada satu tenggat nasional — cek halaman lowongan portal.",
+    "link": "https://magang.kemendagri.go.id/",
+    "info": "https://magang.kemendagri.go.id/",
+    "source": "Kemendagri RI (situs resmi MASADAGRI)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "lentera-panrb",
+    "name": "Lentera — Magang Kementerian PANRB",
+    "org": "Kementerian PANRB",
+    "jenjang": "Calon pemagang (mahasiswa/pelajar)",
+    "jenjangKeys": [
+      "umum",
+      "diploma",
+      "s1"
+    ],
+    "kategori": "magang",
+    "scope": "Indonesia",
+    "wilayahKeys": [
+      "dn"
+    ],
+    "dana": "Tanpa biaya pendaftaran",
+    "danaKey": "parsial",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Pendaftaran akun via portal",
+    "confidence": "belum-diumumkan",
+    "benefit": "Pengalaman magang di Kementerian PANRB: pengembangan hard/soft skill, budaya BerAKHLAK, sertifikat kelulusan (hardfile & softfile sesuai format kampus)",
+    "effort": 2,
+    "english": "none",
+    "desc": "Portal resmi pendaftaran magang di lingkungan Kementerian PANRB — gratis di seluruh tahapan, dari pendaftaran sampai sertifikat.",
+    "req": [
+      "Membuat akun & melengkapi data pribadi di portal",
+      "Mengikuti tahapan pendaftaran & formasi yang tersedia"
+    ],
+    "note": "Tidak ada satu tenggat nasional di portal; cek formasi aktif di Lentera.",
+    "link": "https://lentera.menpan.go.id/register",
+    "info": "https://lentera.menpan.go.id/",
+    "source": "Kementerian PANRB (situs resmi Lentera)",
     "checked": "2026-12-16",
     "added": "2026-12-16"
   }

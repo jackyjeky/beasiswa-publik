@@ -22,7 +22,7 @@ jobs:
       - id: watch
         name: Jalankan watcher
         run: |
-          python tools/watch_publik.py; code=$?
+          code=0; python tools/watch_publik.py || code=$?
           echo "code=$code"
           if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit $code; fi
           if [ "$code" -eq 10 ]; then echo "findings=true" >> "$GITHUB_OUTPUT"; else echo "findings=false" >> "$GITHUB_OUTPUT"; fi

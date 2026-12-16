@@ -1705,5 +1705,147 @@ window.BEASISWA = [
     "source": "Kementerian PANRB (situs resmi Lentera)",
     "checked": "2026-12-16",
     "added": "2026-12-16"
+  },
+  {
+    "id": "eiffel-excellence-2027",
+    "name": "France Excellence Eiffel Scholarship 2027 — Prancis",
+    "org": "Campus France · Kementerian Luar Negeri Prancis",
+    "jenjang": "S2 (maks. 29 thn) & S3 (maks. 35 thn)",
+    "jenjangKeys": [
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Prancis",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Tunjangan Eiffel Master & PhD (sesuai aturan)",
+    "danaKey": "parsial",
+    "deadline": "2027-01-06",
+    "from": null,
+    "to": null,
+    "deadlineLabel": "6 Jan 2027 (batas penerimaan Campus France)",
+    "confidence": "pasti",
+    "benefit": "Tunjangan program Eiffel untuk master dan doktoral di institusi pendidikan tinggi Prancis — komponen mengikuti aturan program 2027",
+    "effort": 3,
+    "english": "unknown",
+    "desc": "Program Eiffel Excellence Scholarship dari Kementerian Eropa dan Luar Negeri Prancis untuk menarik mahasiswa asing terbaik ke program master dan PhD di Prancis. Call 2027 dibuka Oktober 2026; hasil diumumkan mulai 12 April 2027.",
+    "req": [
+      "Aplikasi hanya diajukan institusi pendidikan tinggi Prancis (mahasiswa tidak dapat mendaftar langsung)",
+      "Usia maks. 29 tahun (master) / 35 tahun (PhD) saat pendaftaran; bidang prioritas mengikuti call resmi"
+    ],
+    "note": "Tanggal resmi dari halaman program Campus France (dicek 16 Des 2026). Koordinasikan dengan institusi Prancis tujuan jauh sebelum 6 Jan 2027.",
+    "link": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "info": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "source": "Campus France (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "erasmus-mundus-2027",
+    "name": "Erasmus Mundus Joint Masters 2027 (Katalog Program)",
+    "org": "Uni Eropa (Erasmus+)",
+    "jenjang": "S2 (Joint Master)",
+    "jenjangKeys": [
+      "s2"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Eropa & mitra",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa penuh (untuk mahasiswa terbaik)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Tenggat bervariasi per program — cek katalog",
+    "confidence": "belum-diumumkan",
+    "benefit": "Joint Master di beberapa universitas Eropa dan mitra dengan beasiswa penuh tersedia untuk mahasiswa terbaik dari seluruh dunia",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Erasmus Mundus Joint Masters adalah program master bergengsi bersama konsorsium universitas di Eropa dan mitra; mahasiswa melamar langsung ke institusi penyelenggara program pilihan dan belajar di beberapa negara.",
+    "req": [
+      "Melamar langsung ke institusi/konsorsium program pilihan melalui katalog resmi",
+      "Syarat akademik dan bahasa mengikuti program Joint Master yang dipilih"
+    ],
+    "note": "Tenggat berbeda per program — selalu cek tanggal persis di halaman program dalam katalog resmi Erasmus+ sebelum mendaftar.",
+    "link": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "info": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "source": "Erasmus+ (situs resmi Uni Eropa)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "csc-china-2027",
+    "name": "China Scholarship Council (CSC) 2027 — Tiongkok",
+    "org": "China Scholarship Council (CSC)",
+    "jenjang": "S1, S2, S3 (berbagai skema)",
+    "jenjangKeys": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Tiongkok",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Beasiswa pemerintah (komponen mengikuti pedoman CSC)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Pendaftaran 2027 belum dibuka — pantau campuschina.org",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa pemerintah Tiongkok untuk studi bergelar di universitas Tiongkok — komponen dana mengikuti pedoman CSC resmi per skema",
+    "effort": 4,
+    "english": "unknown",
+    "desc": "Skema beasiswa pemerintah Tiongkok (Chinese Government Scholarship) melalui China Scholarship Council untuk mahasiswa internasional di berbagai universitas Tiongkok.",
+    "req": [
+      "Syarat akademik, bahasa, dan batas usia mengikuti skema & universitas tujuan di pedoman CSC resmi",
+      "Pendaftaran melalui sistem aplikasi CSC dan/atau universitas tujuan sesuai skema"
+    ],
+    "note": "Situs resmi CSC memblokir akses bot saat diverifikasi (16 Des 2026) sehingga jadwal 2027 belum terkonfirmasi dari sini — pastikan tanggal & skema di campuschina.org sebelum menyiapkan berkas.",
+    "link": "https://www.campuschina.org/",
+    "info": "https://www.campuschina.org/",
+    "source": "China Scholarship Council (portal resmi campuschina.org)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "chevening-scholarship",
+    "name": "Chevening Scholarship (Inggris) — Siklus Berikutnya",
+    "org": "FCDO · Pemerintah Inggris",
+    "jenjang": "S2",
+    "jenjangKeys": [
+      "s2"
+    ],
+    "kategori": "pemerintah",
+    "scope": "Inggris (Britania Raya)",
+    "wilayahKeys": [
+      "ln"
+    ],
+    "dana": "Penuh (mengikuti ketentuan award)",
+    "danaKey": "penuh",
+    "deadline": null,
+    "from": null,
+    "to": null,
+    "deadlineLabel": "Siklus berjalan telah tutup — pantau pembukaan berikutnya",
+    "confidence": "belum-diumumkan",
+    "benefit": "Beasiswa Pemerintah Inggris untuk studi master di universitas Inggris bagi kandidat Indonesia — komponen mengikuti ketentuan award resmi",
+    "effort": 5,
+    "english": "unknown",
+    "desc": "Halaman aplikasi resmi Chevening saat dicek menunjukkan seluruh award berstatus closed for applications — siklus berjalan telah tutup; pantau pembukaan siklus berikutnya di chevening.org.",
+    "req": [
+      "Kriteria kelayakan & bidang award Indonesia mengikuti pengumuman resmi Chevening siklus berikutnya"
+    ],
+    "note": "Status tutup terverifikasi dari halaman apply resmi (16 Des 2026); jadwal siklus berikutnya belum diumumkan.",
+    "link": "https://www.chevening.org/apply/",
+    "info": "https://www.chevening.org/apply/",
+    "source": "Chevening (situs resmi)",
+    "checked": "2026-12-16",
+    "added": "2026-12-16"
   }
 ];

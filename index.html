@@ -12,8 +12,8 @@
 <style>
   :root{
     --bg:#faf6ee; --panel:#fffdf7; --panel2:#f4ecdc; --line:#e4d7bf; --line2:#d8c8a6;
-    --ink:#211a12; --muted:#6f6252; --dim:#9a8a71;
-    --accent:#e9a83f; --accent-deep:#96680f;
+    --ink:#211a12; --muted:#6f6252; --dim:#6e604e;
+    --accent:#e9a83f; --accent-deep:#855a08;
     --green:#2e7d4f; --amber:#b45309; --red:#b3261e; --slate:#4c5b73;
     --green-bg:#e3efe6; --amber-bg:#f8ecd4; --red-bg:#f9e3e0; --slate-bg:#e4e9f0;
     --radius:14px;
@@ -62,11 +62,6 @@
   .hstat .num{font-size:36px;font-weight:850;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
   .hstat .num em{font-style:normal;font-size:15px;font-weight:700;color:var(--accent-deep);letter-spacing:0;margin-left:3px}
   .hstat .cap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;font-weight:700;margin-top:5px}
-  .marquee{overflow:hidden;background:var(--ink);color:#f7ead2;margin:28px 0 4px;padding:10px 0}
-  .marquee-track{display:flex;width:max-content;animation:marq 40s linear infinite}
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee-track span{white-space:nowrap;font-size:13px;font-weight:650;letter-spacing:.4px;padding-right:22px}
-  @keyframes marq{to{transform:translateX(-50%)}}
   .linimasa{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 14px;margin:14px 0 20px}
   .linimasa h2{margin:0 0 2px;font-size:17px;letter-spacing:-.2px}
   .linimasa .cap2{font-size:12.5px;color:var(--muted);margin:0}
@@ -75,9 +70,14 @@
   .tl-today{position:absolute;top:33px;left:0;width:2px;height:18px;background:var(--ink)}
   .tl-today::after{content:"hari ini";position:absolute;top:-17px;left:-4px;font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
   .tl-dot{position:absolute;top:42px;width:13px;height:13px;border-radius:50%;border:2px solid var(--panel);background:var(--accent-deep);transform:translate(-50%,-50%);cursor:pointer;padding:0;transition:transform .15s var(--ease-out)}
+  .tl-dot::before{content:"";position:absolute;inset:-10px}
   .tl-dot.pemerintah{background:var(--green)}
   .tl-dot.swasta{background:var(--amber)}
   .tl-dot.exchange{background:var(--slate)}
+  .tl-dot.cek{background:var(--panel);border:2px solid var(--accent-deep)}
+  .tl-dot.pemerintah.cek{border-color:var(--green)}
+  .tl-dot.swasta.cek{border-color:var(--amber)}
+  .tl-dot.exchange.cek{border-color:var(--slate)}
   @media (hover:hover) and (pointer:fine){
     .tl-dot:hover{transform:translate(-50%,-50%) scale(1.4)}
   }
@@ -86,7 +86,7 @@
   .tl-axis{position:absolute;top:64px;font-size:10.5px;color:var(--dim);transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}
   .tl-read{font-size:13px;color:var(--muted);min-height:20px;margin:2px 0 0}
   .tl-read b{color:var(--ink)}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .reveal{opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
   .reveal.in{opacity:1;transform:none}
 
   /* ---------- toolbar ---------- */
@@ -116,7 +116,7 @@
 
   /* ---------- cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;animation:rise .45s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*45ms);transition:transform .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;animation:rise .3s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*25ms);transition:transform .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (hover:hover) and (pointer:fine){
     .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 12px 26px rgba(33,26,18,.09)}
@@ -160,7 +160,7 @@
   .nav button:hover{border-color:var(--accent-deep)}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:9px}
   .dow{font-size:11px;color:var(--dim);text-align:center;padding:5px 0;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-  .day{position:relative;min-height:58px;border-radius:8px;padding:6px;font-size:12px;color:var(--muted);border:1px solid transparent}
+  .day{position:relative;min-height:58px;border-radius:8px;padding:6px;font-size:12px;color:var(--muted);border:1px solid transparent;text-align:left}
   .day.void{opacity:.3}
   .day .num{font-weight:650;font-variant-numeric:tabular-nums}
   .day.today{background:var(--amber-bg);border-color:var(--accent);color:var(--ink)}
@@ -179,10 +179,13 @@
   .legend i.g{background:var(--green)} .legend i.s{background:var(--slate)} .legend i.a{background:var(--amber)}
 
   /* ---------- modal ---------- */
-  .backdrop{position:fixed;inset:0;background:rgba(28,21,12,.55);display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;z-index:50;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .22s var(--ease-out),visibility .22s}
-  .backdrop.open{opacity:1;visibility:visible}
-  .modal{background:var(--panel);border-radius:16px;max-width:680px;width:100%;padding:24px 24px 20px;border:1px solid var(--line2);transform:translateY(14px) scale(.97);opacity:0;transition:transform .28s var(--ease-out),opacity .22s var(--ease-out)}
-  .backdrop.open .modal{transform:none;opacity:1}
+  .modal-dialog{border:none;padding:0;background:transparent;width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 44px);border-radius:16px}
+  .modal-dialog::backdrop{background:rgba(28,21,12,.55)}
+  .modal-dialog[open] .modal{animation:pop .2s var(--ease-out)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+  .modal{background:var(--panel);border-radius:16px;width:100%;padding:24px 24px 20px;border:1px solid var(--line2)}
+  .perlu-banner{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:12.5px;color:#7c3f06;margin:0 0 12px}
+  .meta .stale{color:var(--amber);font-weight:650}
   .modal h2{margin:2px 0 4px;font-size:21px;line-height:1.3}
   .modal .org2{color:var(--muted);font-size:13px;margin:0 0 12px}
   .modal h4{margin:18px 0 6px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-deep)}
@@ -201,6 +204,9 @@
   footer .note{border-left:3px solid var(--accent);padding-left:12px;margin:12px 0;max-width:760px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+  @media (max-width:768px){
+    .toolbar{position:static}
+  }
   @media (max-width:640px){
     body{padding:20px 12px 64px}
     h1{font-size:26px}
@@ -245,18 +251,16 @@
       <div class="hstat"><div class="num" id="hsOpen">0</div><div class="cap">Buka / segera</div></div>
       <div class="hstat"><div class="num"><span id="hsNear">0</span><em>hari lagi</em></div><div class="cap">Tenggat terdekat</div></div>
     </div>
-    <div class="stats" id="stats"></div>
   </header>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
   <section class="linimasa reveal" id="linimasaWrap" aria-label="Linimasa tenggat 180 hari ke depan">
     <h2>Linimasa 180 hari ke depan</h2>
-    <p class="cap2">Titik berwarna = tenggat pasti. Arahkan kursor atau fokuskan Tab untuk melihat detailnya — klik titik untuk lompat ke kartunya.</p>
+    <p class="cap2">Titik solid = tanggal terverifikasi; titik berongga = perlu cek ke situs resmi. Arahkan kursor / fokuskan Tab, lalu klik untuk lompat ke kartunya.</p>
     <div class="tl" id="tlTrack">
       <div class="tl-line"></div>
       <div class="tl-today"></div>
     </div>
-    <p class="tl-read" id="tlRead">Memuat linimasa…</p>
+    <p class="tl-read" id="tlRead" aria-live="polite">Memuat linimasa…</p>
   </section>
 
   <div class="toolbar" id="katalog">
@@ -317,10 +321,12 @@
         </select></div>
       <div class="fld"><label for="fStatus">Status &amp; jadwal</label>
         <select id="fStatus">
+          <option value="aktif" selected>Masih aktif (belum tutup)</option>
           <option value="all">Semua status</option>
-          <option value="bisa">Bisa direncanakan</option>
           <option value="segera">Tenggat ≤ 60 hari</option>
+          <option value="pasti">Tanggal terverifikasi</option>
           <option value="jadwal">Jadwal belum pasti</option>
+          <option value="tutup">Sudah tutup</option>
           <option value="saved">Yang kusimpan</option>
         </select></div>
       <div class="fld"><label for="fSort">Urutkan</label>
@@ -370,12 +376,12 @@
   </footer>
 </div>
 
-<div class="backdrop" id="backdrop">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<dialog class="modal-dialog" id="detailDialog" aria-labelledby="mTitle">
+  <div class="modal">
     <button class="xbtn" id="mClose" type="button" aria-label="Tutup">×</button>
     <div id="mBody"></div>
   </div>
-</div>
+</dialog>
 <script src="data.js"></script>
 <script>
 const DATA = window.BEASISWA || [];
@@ -422,30 +428,36 @@ try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e){ saved
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){} };
 
 /* filter state */
-const F = { q:'', jenjang:'all', kategori:'all', wilayah:'all', bahasa:'all', dana:'all', status:'all', sort:'deadline', view:'list' };
+const F = { q:'', jenjang:'all', kategori:'all', wilayah:'all', bahasa:'all', dana:'all', status:'aktif', sort:'deadline', view:'list' };
 
-/* turunan filter: wilayah dari teks scope, pendanaan dari teks dana */
-const FOREIGN_RE = /(luar negeri|amerika|arab|qatar|inggris|austria|brazil|mesir|india|belanda|jerman|jepang|korea|malaysia|singapura|australia|kanada|china|cina|taiwan|thailand|rusia|russia|prancis|swiss|swedia|spanyol|italia|hong kong|maroko|pakistan|turki|uni emirat|brunei|denmark|selandia)/i;
-const wilayahOf = (s) => FOREIGN_RE.test(s.scope || '') ? 'ln' : 'dn';
-const danaKat = (s) => {
-  const d = (s.dana || '').toLowerCase();
-  if (d.includes('penuh')) return 'penuh';
-  if (d.includes('gratis')) return 'gratis';
-  return 'parsial';
-};
+/* filter dari skema eksplisit data.js (jenjangKeys/wilayahKeys/danaKey) */
+const wilayahHas = (s, v) => (s.wilayahKeys || []).includes(v);
+const danaKat = (s) => s.danaKey || 'parsial';
 const bahasaKat = (s) => (s.english === 'ibt' ? 'det' : (s.english || 'unknown'));
+function isAggLink(s){
+  try { const h = new URL(s.link).hostname; return /(^|\.)(codira\.id|indbeasiswa\.com|s\.id)$/.test(h); }
+  catch(e){ return true; }
+}
+function ctaLabel(s){ return (isAggLink(s) || s.confidence === 'perlu-cek') ? 'Verifikasi di sumber ↗' : 'Daftar / resmi ↗'; }
+function ageText(s){
+  if (!s.checked) return '-';
+  const n = -daysTo(s.checked);
+  return n <= 0 ? 'hari ini' : n === 1 ? 'kemarin' : n + ' hari lalu';
+}
 function visible(s){
   const hay = [s.name, s.org, s.desc, s.benefit, s.jenjang, s.scope, (s.req||[]).join(' ')].join(' ').toLowerCase();
   if (F.q && !hay.includes(F.q)) return false;
-  if (F.jenjang !== 'all' && s.jenjangKey !== F.jenjang) return false;
+  if (F.jenjang !== 'all' && !(s.jenjangKeys || []).includes(F.jenjang)) return false;
   if (F.kategori !== 'all' && s.kategori !== F.kategori) return false;
-  if (F.wilayah !== 'all' && wilayahOf(s) !== F.wilayah) return false;
+  if (F.wilayah !== 'all' && !wilayahHas(s, F.wilayah)) return false;
   if (F.bahasa !== 'all' && bahasaKat(s) !== F.bahasa) return false;
   if (F.dana !== 'all' && danaKat(s) !== F.dana) return false;
   const st = statusOf(s);
-  if (F.status === 'bisa' && !(st === 'buka' || st === 'segera' || st === 'perkiraan')) return false;
+  if (F.status === 'aktif') return st !== 'tutup';
   if (F.status === 'segera') return !!s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60;
+  if (F.status === 'pasti') return !!s.deadline && s.confidence === 'pasti';
   if (F.status === 'jadwal') return s.confidence === 'perkiraan' || s.confidence === 'belum-diumumkan' || !s.deadline;
+  if (F.status === 'tutup') return st === 'tutup';
   if (F.status === 'saved') return !!saved[s.id];
   return true;
 }
@@ -457,37 +469,22 @@ function sorted(list){
   return arr;
 }
 
-function countUp(el, target){
-  if (!el) return;
-  if (REDUCED){ el.textContent = target; return; }
-  const t0 = performance.now(), dur = 900;
-  const step = (t) => {
-    const p = Math.min(1, (t - t0) / dur);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-function renderStats(){
-  const near = DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60).length;
+function renderHeroStats(){
   const open = DATA.filter(s => { const st = statusOf(s); return st === 'buka' || st === 'segera'; }).length;
   const soon = DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0).sort((a,b) => daysTo(a.deadline)-daysTo(b.deadline))[0];
-  $('stats').innerHTML =
-    '<span class="stat"><b>' + DATA.length + '</b> program terkurasi</span>' +
-    '<span class="stat"><b>' + open + '</b> berstatus buka/segera</span>' +
-    '<span class="stat hot"><b>' + near + '</b> tenggat ≤ 60 hari</span>' +
-    (soon ? '<span class="stat">Terdekat: <b>' + esc(soon.name.split('—')[0].trim()) + '</b> · ' + daysTo(soon.deadline) + ' hari</span>' : '') +
-    '<span class="stat">Terakhir diperiksa <b>' + esc(META.checked || '-') + '</b></span>';
-  countUp($('hsTotal'), DATA.length);
-  countUp($('hsOpen'), open);
-  countUp($('hsNear'), soon ? daysTo(soon.deadline) : 0);
+  $('hsTotal').textContent = DATA.length;
+  $('hsOpen').textContent = open;
+  $('hsNear').textContent = soon ? daysTo(soon.deadline) : 0;
 }
 
+let firstRender = true;
+function updateResultLine(shown){
+  $('resultLine').innerHTML = 'Menampilkan <b>' + shown + '</b> dari ' + DATA.length + ' program' +
+    (F.q ? ' untuk &ldquo;<b>' + esc(F.q) + '</b>&rdquo;' : '') + ' · ' + Object.keys(saved).filter(k => saved[k]).length + ' tersimpan di perangkat ini.';
+}
 function renderList(){
   const items = sorted(DATA.filter(visible));
-  $('resultLine').innerHTML = 'Menampilkan <b>' + items.length + '</b> dari ' + DATA.length + ' program' +
-    (F.q ? ' untuk “<b>' + esc(F.q) + '</b>”' : '') + ' · ' + Object.keys(saved).filter(k => saved[k]).length + ' tersimpan di perangkat ini.';
+  updateResultLine(items.length);
   if (!items.length){
     $('cards').innerHTML = '<div class="empty">Tidak ada program yang cocok dengan pencarian/filter ini.<br>Coba longgarkan filter jenjang atau statusnya.</div>';
     return;
@@ -497,7 +494,9 @@ function renderList(){
     const stLabel = { buka:'Buka', segera:'Segera', perkiraan:'Belum pasti', tutup:'Tutup' }[st];
     const left = leftLabel(s);
     const isSaved = !!saved[s.id];
-    return '<article class="card' + (isSaved ? ' saved' : '') + '" style="--i:' + Math.min(idx, 12) + '" data-card="' + esc(s.id) + '">' +
+    const ageDays = s.checked ? -daysTo(s.checked) : null;
+    const stale = ageDays !== null && ageDays > 45;
+    return '<article class="card' + (isSaved ? ' saved' : '') + '" style="--i:' + (firstRender ? Math.min(idx, 6) : 0) + '" data-card="' + esc(s.id) + '">' +
       '<div class="pillrow"><span class="pill ' + st + '">' + stLabel + '</span>' +
       '<span class="pill conf">' + esc(CONF_LABEL[s.confidence] || s.confidence) + '</span>' +
       (addedFresh(s) ? '<span class="newtag">baru</span>' : '') + '</div>' +
@@ -508,54 +507,98 @@ function renderList(){
       '<div class="meta"><span>Jenjang <b>' + esc(s.jenjang) + '</b></span><span>Lokasi <b>' + esc(s.scope) + '</b></span>' +
       '<span>Dana <b>' + esc(s.dana || '-') + '</b></span>' +
       '<span>Bahasa Inggris <b>' + esc(ENG_LABEL[s.english] || s.english || '-') + '</b></span>' +
-      (s.effort ? '<span>Birokrasi <b>' + s.effort + '/5</b></span>' : '') + '</div>' +
+      (s.effort ? '<span>Birokrasi <b>' + s.effort + '/5</b></span>' : '') +
+      '<span class="' + (stale ? 'stale' : '') + '">Dicek ' + (ageDays === null ? '-' : esc(ageText(s))) + (stale ? ' · belum dicek ulang' : '') + '</span></div>' +
       '<p class="desc">' + esc(s.desc || '') + '</p>' +
       '<p class="benefit"><b>Manfaat:</b> ' + esc(s.benefit || '') + '</p>' +
       '<div class="actions">' +
-        '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">Daftar / resmi ↗</a>' +
+        '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">' + esc(ctaLabel(s)) + '</a>' +
         '<button type="button" class="ghost" data-detail="' + esc(s.id) + '">Detail &amp; syarat</button>' +
         '<button type="button" class="ghost' + (isSaved ? ' on' : '') + '" data-save="' + esc(s.id) + '" aria-pressed="' + isSaved + '">' + (isSaved ? '✓ Tersimpan' : 'Simpan') + '</button>' +
       '</div></article>';
   }).join('');
-  $('cards').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(b.dataset.detail));
+  $('cards').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(b.dataset.detail, b));
   $('cards').querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
     const id = b.dataset.save;
     saved[id] = !saved[id]; if (!saved[id]) delete saved[id];
-    persist(); renderList();
+    persist();
+    const on = !!saved[id];
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.textContent = on ? '✓ Tersimpan' : 'Simpan';
+    const card = b.closest('.card'); if (card) card.classList.toggle('saved', on);
+    updateResultLine(items.length);
   });
+  firstRender = false;
 }
-function openDetail(id){
+let lastTrigger = null;
+let currentProgram = null;
+function openDetail(id, triggerEl){
   const s = DATA.find(x => x.id === id); if (!s) return;
   const st = statusOf(s); const left = leftLabel(s);
   const stLabel = { buka:'Buka', segera:'Segera', perkiraan:'Belum pasti', tutup:'Tutup' }[st];
+  lastTrigger = triggerEl || document.activeElement;
+  currentProgram = id;
   $('mBody').innerHTML =
     '<div class="pillrow"><span class="pill ' + st + '">' + stLabel + '</span>' +
     '<span class="pill conf">' + esc(CONF_LABEL[s.confidence] || s.confidence) + '</span>' +
     (addedFresh(s) ? '<span class="newtag">baru</span>' : '') + '</div>' +
     '<h2 id="mTitle">' + esc(s.name) + '</h2>' +
     '<p class="org2">' + esc(s.org) + ' · ' + esc(s.deadlineLabel || '') + ' · <span class="left-days ' + left.cls + '">' + esc(left.t) + '</span></p>' +
+    (s.confidence === 'perlu-cek' ? '<p class="perlu-banner">Tanggal/syarat berasal dari media info — pastikan ulang di situs penyelenggara sebelum mendaftar.</p>' : '') +
     '<p>' + esc(s.desc || '') + '</p>' +
     '<h4>Manfaat</h4><p>' + esc(s.benefit || '-') + '</p>' +
     '<h4>Syarat &amp; berkas</h4><ul>' + (s.req || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
     (s.note ? '<h4>Catatan</h4><p>' + esc(s.note) + '</p>' : '') +
-    '<div class="provenance">Sumber: <b>' + esc(s.source || '-') + '</b> · Terakhir diperiksa: <b>' + esc(s.checked || '-') + '</b>' +
+    '<div class="provenance">Sumber: <b>' + esc(s.source || '-') + '</b> · Terakhir diperiksa: <b>' + esc(fmt(s.checked)) + '</b> (' + esc(ageText(s)) + ')' +
     '<br>Jenjang: ' + esc(s.jenjang) + ' · Lokasi: ' + esc(s.scope) + ' · Dana: ' + esc(s.dana || '-') +
     ' · Bahasa Inggris: ' + esc(ENG_LABEL[s.english] || s.english || '-') + (s.effort ? ' · Birokrasi: ' + s.effort + '/5' : '') + '</div>' +
     '<div class="actions">' +
-      '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">Buka pendaftaran resmi ↗</a>' +
+      '<a class="go" href="' + esc(s.link || '#') + '" target="_blank" rel="noopener">' + esc(ctaLabel(s)) + '</a>' +
       (s.info && s.info !== s.link ? '<a class="ghost" href="' + esc(s.info) + '" target="_blank" rel="noopener">Info / sumber ↗</a>' : '') +
-      '<button type="button" class="ghost' + (saved[s.id] ? ' on' : '') + '" id="mSave">' + (saved[s.id] ? '✓ Tersimpan' : 'Simpan') + '</button>' +
+      '<button type="button" class="ghost' + (saved[s.id] ? ' on' : '') + '" id="mSave" aria-pressed="' + !!saved[s.id] + '">' + (saved[s.id] ? '✓ Tersimpan' : 'Simpan') + '</button>' +
+      '<a class="ghost" href="https://github.com/jackyjeky/beasiswa-publik/issues/new?title=' + encodeURIComponent('Koreksi: ' + s.name) + '" target="_blank" rel="noopener">Lapor koreksi</a>' +
     '</div>';
-  $('mSave').onclick = () => { saved[s.id] = !saved[s.id]; if (!saved[s.id]) delete saved[s.id]; persist(); renderList(); openDetail(id); };
-  $('backdrop').classList.add('open');
-  $('mClose').focus();
+  $('mSave').onclick = () => {
+    saved[s.id] = !saved[s.id]; if (!saved[s.id]) delete saved[s.id]; persist();
+    const on = !!saved[s.id];
+    const mb = $('mSave');
+    mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', on);
+    mb.textContent = on ? '✓ Tersimpan' : 'Simpan';
+    const cb = document.querySelector('[data-save="' + s.id + '"]');
+    if (cb){
+      cb.classList.toggle('on', on); cb.setAttribute('aria-pressed', on);
+      cb.textContent = on ? '✓ Tersimpan' : 'Simpan';
+      const card = cb.closest('.card'); if (card) card.classList.toggle('saved', on);
+    }
+    updateResultLine(DATA.filter(visible).length);
+  };
+  const dlg = $('detailDialog');
+  if (!dlg.open) dlg.showModal();
+  syncURL();
 }
-function closeDetail(){ $('backdrop').classList.remove('open'); }
+function openMulti(ids){
+  const rows = ids.map((id) => DATA.find((x) => x.id === id)).filter(Boolean);
+  if (!rows.length) return;
+  lastTrigger = document.activeElement;
+  currentProgram = null;
+  $('mBody').innerHTML =
+    '<h2 id="mTitle">Deadline pilihan ini</h2>' +
+    '<p class="org2">' + rows.length + ' program pada tanggal yang sama — pilih untuk melihat detail:</p>' +
+    rows.map((s) => '<div class="actions"><button type="button" class="ghost" data-open="' + esc(s.id) + '">' + esc(s.name) + '</button></div>').join('');
+  $('mBody').querySelectorAll('[data-open]').forEach((b) => b.onclick = () => openDetail(b.dataset.open, b));
+  const dlg = $('detailDialog');
+  if (!dlg.open) dlg.showModal();
+}
+function closeDetail(){ const d = $('detailDialog'); if (d && d.open) d.close(); }
 $('mClose').onclick = closeDetail;
-$('backdrop').addEventListener('click', (e) => { if (e.target === $('backdrop')) closeDetail(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+$('detailDialog').addEventListener('click', (e) => { if (e.target === $('detailDialog')) closeDetail(); });
+$('detailDialog').addEventListener('close', () => {
+  currentProgram = null; syncURL();
+  if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+});
 
 function jumpTo(id){
+  if (!document.querySelector('[data-card="' + id + '"]')) resetFilters();
   setView('list');
   const el = document.querySelector('[data-card="' + id + '"]');
   if (el){ el.scrollIntoView({ behavior:scrollBeh(), block:'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
@@ -590,17 +633,23 @@ function renderCal(){
     if (exact.length) cls += ' has';
     const dots = exact.map(s => '<span class="mk ' + esc(s.kategori) + '"></span>').join('');
     const winStart = inwin.filter(s => s.from === k);
-    const raw = exact.length ? exact[0].name : winStart.length ? winStart[0].name + ' ↓' : '';
+    let raw = exact.length ? exact[0].name : winStart.length ? winStart[0].name + ' ↓' : '';
+    if (exact.length > 1) raw = exact[0].name.slice(0, 16) + '… +' + (exact.length - 1);
     const tag = raw.length > 24 ? raw.slice(0, 22) + '…' : raw;
-    const target = exact.length ? exact[0].id : inwin.length ? inwin[0].id : '';
-    cells += '<div class="' + cls + '"' + (target ? ' data-jump="' + esc(target) + '"' : '') + '>' +
+    const ids = exact.length ? exact.map(s => s.id) : inwin.length ? [inwin[0].id] : [];
+    const cellAttr = ids.length === 1 ? ' data-jump="' + esc(ids[0]) + '"'
+      : ids.length > 1 ? ' data-multi="' + esc(ids.join(',')) + '"' : '';
+    const aria = exact.length ? ' aria-label="' + esc(exact.map(s => s.name).join(', ')) + '"' : '';
+    const cellTag = ids.length ? 'button' : 'div';
+    cells += '<' + cellTag + (ids.length ? ' type="button"' : '') + ' class="' + cls + '"' + cellAttr + aria + '>' +
       '<div class="num">' + day + '</div>' + (dots ? '<div class="marks">' + dots + '</div>' : '') +
-      (tag ? '<div class="tag">' + esc(tag) + '</div>' : '') + '</div>';
+      (tag ? '<div class="tag">' + esc(tag) + '</div>' : '') + '</' + cellTag + '>';
   }
   const rest = (7 - ((startDow + daysIn) % 7)) % 7;
   for (let i = 1; i <= rest; i++) cells += '<div class="day void"><div class="num">' + i + '</div></div>';
   $('grid').innerHTML = cells;
   $('grid').querySelectorAll('.day[data-jump]').forEach(el => el.onclick = () => jumpTo(el.dataset.jump));
+  $('grid').querySelectorAll('.day[data-multi]').forEach(el => el.onclick = () => openMulti(el.dataset.multi.split(',')));
   const mStart = key(new Date(cur.getFullYear(), cur.getMonth(), 1));
   const mEnd = key(new Date(cur.getFullYear(), cur.getMonth()+1, 0));
   const hasAny = DATA.some(s => s.deadline ? (s.deadline >= mStart && s.deadline <= mEnd) : (s.from && s.to && s.from <= mEnd && s.to >= mStart));
@@ -609,13 +658,13 @@ function renderCal(){
     : 'Tidak ada tenggat pada bulan ini — maju ke bulan berikutnya untuk melihat jadwal terdekat.';
 }
 
-/* ICS export (tenggat pasti di masa depan) */
+/* ICS export (hasil filter aktif, tenggat pasti di masa depan) */
 function downloadIcs(){
   const pad = (n) => String(n).padStart(2,'0');
   const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
   const escICS = (t) => String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   let ev = '';
-  DATA.filter(s => s.deadline && daysTo(s.deadline) >= 0).forEach(s => {
+  DATA.filter(visible).filter(s => s.deadline && daysTo(s.deadline) >= 0).forEach(s => {
     const d1 = s.deadline.replace(/-/g,'');
     const nxt = parseD(s.deadline); nxt.setDate(nxt.getDate()+1);
     const d2 = nxt.getFullYear() + pad(nxt.getMonth()+1) + pad(nxt.getDate());
@@ -634,11 +683,6 @@ function downloadIcs(){
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 }
 
-function renderMarquee(){
-  const names = DATA.map((s) => s.name.split('—')[0].trim()).join('  ·  ') + '  ·  ';
-  $('marqueeTrack').innerHTML = '<span>' + esc(names) + '</span><span>' + esc(names) + '</span>';
-}
-
 function renderTimeline(){
   const track = $('tlTrack'); if (!track) return;
   const HORIZON = 180;
@@ -655,19 +699,23 @@ function renderTimeline(){
     $('tlRead').innerHTML = '<b>' + esc(s.name) + '</b> · ' + esc(s.deadlineLabel) +
       ' · dalam ' + daysTo(s.deadline) + ' hari — klik titiknya untuk lompat ke kartu';
   };
+  const seenByDate = {};
+  const OFFSETS = [0, -11, 11, -20, 20];
   items.forEach((s) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tl-dot ' + s.kategori;
+    b.className = 'tl-dot ' + s.kategori + (s.confidence === 'perlu-cek' ? ' cek' : '');
     b.style.left = (daysTo(s.deadline) / HORIZON * 100) + '%';
-    b.setAttribute('aria-label', s.name + ', tenggat ' + s.deadlineLabel);
+    const n = seenByDate[s.deadline] = (seenByDate[s.deadline] || 0) + 1;
+    if (n > 1) b.style.top = (42 + OFFSETS[Math.min(n - 1, OFFSETS.length - 1)]) + 'px';
+    b.setAttribute('aria-label', s.name + ', tenggat ' + s.deadlineLabel + (s.confidence === 'perlu-cek' ? ' (perlu cek)' : ''));
     b.addEventListener('mouseenter', () => read(s));
     b.addEventListener('focus', () => read(s));
     b.addEventListener('click', () => jumpTo(s.id));
     track.appendChild(b);
   });
   if (items.length) read(items[0]);
-  else $('tlRead').textContent = 'Tidak ada tenggat pasti dalam 180 hari ke depan.';
+  else $('tlRead').textContent = 'Tidak ada tenggat terjadwal dalam 180 hari ke depan.';
 }
 
 function setupReveal(){
@@ -682,28 +730,63 @@ function setupReveal(){
 /* wiring */
 function setView(v){
   F.view = v;
-  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  document.querySelectorAll('#viewSeg button').forEach(b => { b.classList.toggle('on', b.dataset.view === v); b.setAttribute('aria-pressed', b.dataset.view === v); });
   $('calView').style.display = v === 'cal' ? '' : 'none';
   $('listView').style.display = v === 'cal' ? 'none' : '';
   if (v === 'cal') renderCal();
 }
-function refresh(){ renderList(); if (F.view === 'cal') renderCal(); }
+function syncURL(){
+  const p = new URLSearchParams();
+  if ($('q').value) p.set('q', $('q').value);
+  if (F.jenjang !== 'all') p.set('jenjang', F.jenjang);
+  if (F.kategori !== 'all') p.set('kategori', F.kategori);
+  if (F.wilayah !== 'all') p.set('wilayah', F.wilayah);
+  if (F.bahasa !== 'all') p.set('bahasa', F.bahasa);
+  if (F.dana !== 'all') p.set('dana', F.dana);
+  if (F.status !== 'aktif') p.set('status', F.status);
+  if (F.sort !== 'deadline') p.set('sort', F.sort);
+  if (currentProgram) p.set('program', currentProgram);
+  const qs = p.toString();
+  history.replaceState(null, '', qs ? location.pathname + '?' + qs : location.pathname);
+}
+function applyURL(){
+  const p = new URLSearchParams(location.search);
+  const qv = p.get('q') || '';
+  F.q = qv.toLowerCase(); $('q').value = qv; $('qHero').value = qv;
+  const map = { jenjang:'fJenjang', kategori:'fKategori', wilayah:'fWilayah', bahasa:'fBahasa', dana:'fDana', status:'fStatus', sort:'fSort' };
+  Object.entries(map).forEach(([k, sel]) => {
+    const v = p.get(k);
+    if (v && [...$(sel).options].some((o) => o.value === v)){ F[k] = v; $(sel).value = v; }
+  });
+  return p.get('program');
+}
+function refresh(){ renderList(); if (F.view === 'cal') renderCal(); syncURL(); }
 let debounce = null;
-$('q').addEventListener('input', (e) => { clearTimeout(debounce); debounce = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); refresh(); }, 120); });
+$('q').addEventListener('input', (e) => { $('qHero').value = e.target.value; clearTimeout(debounce); debounce = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); refresh(); }, 120); });
 function annotateCounts(){
   const specs = [
-    ['fJenjang', (s) => s.jenjangKey],
-    ['fKategori', (s) => s.kategori],
-    ['fWilayah', (s) => wilayahOf(s)],
-    ['fBahasa', (s) => bahasaKat(s)],
-    ['fDana', (s) => danaKat(s)],
+    ['fJenjang', (s, v) => (s.jenjangKeys || []).includes(v)],
+    ['fKategori', (s, v) => s.kategori === v],
+    ['fWilayah', (s, v) => wilayahHas(s, v)],
+    ['fBahasa', (s, v) => bahasaKat(s) === v],
+    ['fDana', (s, v) => danaKat(s) === v],
+    ['fStatus', (s, v) => {
+      const st = statusOf(s);
+      if (v === 'aktif') return st !== 'tutup';
+      if (v === 'segera') return !!s.deadline && daysTo(s.deadline) >= 0 && daysTo(s.deadline) <= 60;
+      if (v === 'pasti') return !!s.deadline && s.confidence === 'pasti';
+      if (v === 'jadwal') return s.confidence === 'perkiraan' || s.confidence === 'belum-diumumkan' || !s.deadline;
+      if (v === 'tutup') return st === 'tutup';
+      if (v === 'saved') return !!saved[s.id];
+      return false;
+    }],
   ];
-  for (const [id, keyFn] of specs){
+  for (const [id, pred] of specs){
     const sel = $(id); if (!sel) continue;
     [...sel.options].forEach((o) => {
       if (o.value === 'all') return;
       if (!o.dataset.label) o.dataset.label = o.textContent;
-      const n = DATA.filter((s) => keyFn(s) === o.value).length;
+      const n = DATA.filter((s) => pred(s, o.value)).length;
       o.textContent = o.dataset.label + ' (' + n + ')';
     });
   }
@@ -715,9 +798,10 @@ $('fBahasa').onchange = (e) => { F.bahasa = e.target.value; refresh(); };
 $('fDana').onchange = (e) => { F.dana = e.target.value; refresh(); };
 function resetFilters(){
   F.q = ''; F.jenjang = 'all'; F.kategori = 'all'; F.wilayah = 'all';
-  F.bahasa = 'all'; F.dana = 'all'; F.status = 'all'; F.sort = 'deadline';
+  F.bahasa = 'all'; F.dana = 'all'; F.status = 'aktif'; F.sort = 'deadline';
   $('q').value = ''; $('qHero').value = '';
-  ['fJenjang','fKategori','fWilayah','fBahasa','fDana','fStatus'].forEach((id) => { $(id).value = 'all'; });
+  ['fJenjang','fKategori','fWilayah','fBahasa','fDana'].forEach((id) => { $(id).value = 'all'; });
+  $('fStatus').value = 'aktif';
   $('fSort').value = 'deadline';
   refresh();
 }
@@ -766,9 +850,12 @@ $('sourceList').innerHTML = (META.sources || []).map(s =>
 $('footChecked').textContent = 'Data terakhir diperiksa ' + (META.checked || '-') + '. Entri bertanda baru ditambahkan dalam 14 hari terakhir.';
 
 annotateCounts();
-renderStats(); renderMarquee(); renderTimeline(); setupReveal();
+renderHeroStats(); renderTimeline(); setupReveal();
 $('heroChecked').textContent = META.checked || '-';
+const startProgram = applyURL();
 renderList();
+if (startProgram && DATA.some((s) => s.id === startProgram)) openDetail(startProgram);
+window.addEventListener('popstate', () => { const pr = applyURL(); refresh(); if (pr) openDetail(pr); });
 </script>
 </body>
 </html>

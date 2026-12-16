@@ -8,7 +8,7 @@ dan memverifikasi tanggal + link resmi di situs penyelenggara sebelum
 masuk ke data.js.
 
 API REST WordPress situs ini menolak akses publik (401), jadi yang dibaca
-adalah halaman listing HTML ?paged=N. Tiap kartu listing berbentuk
+adalah halaman listing HTML /page/N/. Tiap kartu listing berbentuk
 <article class="beasiswa-card"> dengan h3.beasiswa-title, atribut
 data-deadline-date, dan div beasiswa-penyelenggara/-lokasi/-jenjang/-deadline.
 

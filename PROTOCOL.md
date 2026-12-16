@@ -13,7 +13,7 @@ Situs ini direktori publik untuk semua jenjang/peminat. Kurasi mingguan:
 ## Sumber yang dipantau
 
 - Situs resmi penyelenggara (utama).
-- INDBeasiswa — https://indbeasiswa.com (daftar terbaru: `?paged=N`; REST API publiknya 401). Ambil draft dengan `python tools/scrape_indbeasiswa.py --pages 3`, lalu kurasi manual: hanya yang deadline-nya masih di depan, verifikasi link resmi di halaman detailnya.
+- INDBeasiswa — https://indbeasiswa.com (daftar terbaru: `/page/N/`; REST API publiknya 401). Ambil draft dengan `python tools/scrape_indbeasiswa.py --pages 3`, lalu kurasi manual: hanya yang deadline-nya masih di depan, verifikasi link resmi di halaman detailnya.
 - Pameran Kampus — https://kampus.codira.id/beasiswa (program lintas kampus: jadwal per program).
 
 ## Fase mingguan

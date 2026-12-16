@@ -1,0 +1,39 @@
+name: Watcher beasiswa-publik (digest)
+
+# Alert saja — tidak pernah mengubah data. Temuan masuk sebagai Issue
+# untuk diputuskan manual (lihat PROTOCOL.md).
+on:
+  schedule:
+    - cron: "0 12 * * 1,4"   # Senin & Kamis 19.00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: watch
+        name: Jalankan watcher
+        run: |
+          python tools/watch_publik.py; code=$?
+          echo "code=$code"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit $code; fi
+          if [ "$code" -eq 10 ]; then echo "findings=true" >> "$GITHUB_OUTPUT"; else echo "findings=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Buka/komentari Issue digest
+        if: steps.watch.outputs.findings == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXIST=$(gh issue list --state open --search 'in:title Digest watcher beasiswa-publik' --json number --jq '.[0].number')
+          if [ -n "$EXIST" ]; then
+            gh issue comment "$EXIST" --body-file watch/laporan.md
+          else
+            gh issue create --title "Digest watcher beasiswa-publik" --body-file watch/laporan.md
+          fi

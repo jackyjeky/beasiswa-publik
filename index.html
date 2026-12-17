@@ -130,10 +130,10 @@
 
   /* ---------- cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .cards.noanim .card{animation:none}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;animation:rise .36s var(--ease-three) backwards;animation-delay:calc(var(--i,0)*25ms);transition:transform .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .cards.swap .card{animation:swapin .14s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*12ms)}
-  @keyframes swapin{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+
   @media (hover:hover) and (pointer:fine){
     .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 12px 26px rgba(33,26,18,.09)}
   }
@@ -584,7 +584,7 @@ function renderList(){
         '<button type="button" class="ghost' + (isSaved ? ' on' : '') + '" data-save="' + esc(s.id) + '" aria-pressed="' + isSaved + '">' + (isSaved ? '✓ Tersimpan' : 'Simpan') + '</button>' +
       '</div></article>';
   }).join('');
-  $('cards').classList.toggle('swap', !wasFirst);
+  $('cards').classList.toggle('noanim', !wasFirst);
   $('cards').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(b.dataset.detail, b));
   $('cards').querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
     const id = b.dataset.save;
@@ -953,7 +953,9 @@ $('btnIcs').onclick = () => {
   let lastY = window.scrollY;
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    tb.classList.toggle('dock-hidden', y > lastY && y > 240);
+    const dy = y - lastY;
+    if (Math.abs(dy) < 4) return; // abaikan event sisa pembulatan subpiksel
+    tb.classList.toggle('dock-hidden', dy > 0 && y > 240);
     lastY = y;
   }, { passive: true });
 })();

@@ -52,7 +52,9 @@
   .bigtitle .hl{position:relative;z-index:0;display:inline-block;white-space:nowrap}
   .bigtitle .hl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:var(--accent);z-index:-1;transform:scaleX(0);transform-origin:left;animation:drawline .7s var(--ease-out) .35s forwards}
   @keyframes drawline{to{transform:scaleX(1)}}
-  .herosearch{flex:none;display:flex;align-items:center;gap:9px;background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;max-width:620px;margin-top:18px;box-shadow:4px 4px 0 var(--accent)}
+  .herosearch{flex:none;display:flex;align-items:center;gap:9px;background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;max-width:620px;margin-top:18px;box-shadow:0 1px 1px rgba(33,26,18,.06),0 8px 8px rgba(33,26,18,.06)}
+  .bigtitle,.linimasa h2,.tentang h2,.calhead h2,.modal h2{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
+  .stamp{align-self:center;display:inline-block;border:2px solid var(--accent-deep);color:var(--accent-deep);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;transform:rotate(-3deg);background:rgba(233,168,63,.08);margin-left:auto}
   .herosearch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:13px 0;color:var(--ink);min-width:0}
   .herosearch input:focus{outline:none}
   .herosearch:focus-within{outline:2px solid var(--accent-deep);outline-offset:2px}
@@ -87,6 +89,8 @@
   .tl-dot.pemerintah.cek{border-color:var(--green)}
   .tl-dot.swasta.cek{border-color:var(--amber)}
   .tl-dot.exchange.cek{border-color:var(--slate)}
+  .tl-dot.cek{border-color:var(--accent-deep)}
+  .tl-count{position:absolute;top:-10px;right:-12px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--ink);color:#fdf6e3;font-size:12px;font-weight:800;line-height:18px;text-align:center;pointer-events:none}
   @media (hover:hover) and (pointer:fine){
     .tl-dot:hover{transform:translate(-50%,-50%) scale(1.4)}
   }
@@ -254,7 +258,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">Direktori beasiswa Indonesia · diperiksa <span id="heroChecked">—</span></div>
+    <div class="kicker">Direktori beasiswa Indonesia</div>
     <h1 class="bigtitle">Semua <span class="hl">beasiswa Indonesia</span>, satu tempat cari.</h1>
     <p class="sub">Dalam &amp; luar negeri, semua jenjang — lengkap dengan syarat, manfaat, tenggat, dan tautan resmi. Saring sesukamu, simpan yang diminati, jangan sampai lewat tenggatnya.</p>
     <div class="herosearch">
@@ -278,6 +282,7 @@
       <div class="hstat"><div class="num" id="hsTotal">0</div><div class="cap">Program terkurasi</div></div>
       <div class="hstat"><div class="num" id="hsOpen">0</div><div class="cap">Buka / segera</div></div>
       <div class="hstat"><div class="num"><span id="hsNear">0</span><em>hari lagi</em></div><div class="cap">Tenggat terdekat</div></div>
+      <span class="stamp">Diperiksa · <span id="heroChecked">—</span></span>
     </div>
   </header>
 
@@ -752,19 +757,31 @@ function renderTimeline(){
     $('tlRead').innerHTML = '<b>' + esc(s.name) + '</b> · ' + esc(s.deadlineLabel) +
       ' · dalam ' + daysTo(s.deadline) + ' hari — klik titiknya untuk lompat ke kartu';
   };
-  const seenByDate = {};
-  const OFFSETS = [0, -11, 11, -20, 20];
-  items.forEach((s) => {
+  const byDate = new Map();
+  items.forEach((s) => { if (!byDate.has(s.deadline)) byDate.set(s.deadline, []); byDate.get(s.deadline).push(s); });
+  byDate.forEach((group, dateStr) => {
+    const first = group[0];
+    const anyCek = group.some((s) => s.confidence === 'perlu-cek');
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tl-dot ' + s.kategori + (s.confidence === 'perlu-cek' ? ' cek' : '');
-    b.style.left = (daysTo(s.deadline) / HORIZON * 100) + '%';
-    const n = seenByDate[s.deadline] = (seenByDate[s.deadline] || 0) + 1;
-    if (n > 1) b.style.top = (42 + OFFSETS[Math.min(n - 1, OFFSETS.length - 1)]) + 'px';
-    b.setAttribute('aria-label', s.name + ', tenggat ' + s.deadlineLabel + (s.confidence === 'perlu-cek' ? ' (perlu cek)' : ''));
-    b.addEventListener('mouseenter', () => read(s));
-    b.addEventListener('focus', () => read(s));
-    b.addEventListener('click', () => jumpTo(s.id));
+    b.className = 'tl-dot ' + (anyCek ? 'cek ' : '') + first.kategori;
+    if (anyCek) b.classList.add('cek');
+    b.style.left = (daysTo(dateStr) / HORIZON * 100) + '%';
+    b.setAttribute('aria-label', group.map((s) => s.name).join(', ') + ', tenggat ' + first.deadlineLabel + (anyCek ? ' (perlu cek)' : ''));
+    if (group.length > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'tl-count';
+      badge.textContent = group.length;
+      b.appendChild(badge);
+    }
+    const readGroup = () => {
+      if (group.length === 1) read(first);
+      else $('tlRead').innerHTML = '<b>' + group.length + ' program</b> · ' + esc(first.deadlineLabel) +
+        ' · dalam ' + daysTo(dateStr) + ' hari — klik untuk memilih programnya';
+    };
+    b.addEventListener('mouseenter', readGroup);
+    b.addEventListener('focus', readGroup);
+    b.addEventListener('click', () => group.length === 1 ? jumpTo(first.id) : openMulti(group.map((s) => s.id)));
     track.appendChild(b);
   });
   if (items.length) read(items[0]);

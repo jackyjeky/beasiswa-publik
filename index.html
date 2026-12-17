@@ -51,7 +51,9 @@
   /* ---------- landing ---------- */
   .bigtitle{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:850;max-width:780px}
   .bigtitle .hl{position:relative;z-index:0;display:inline-block;white-space:nowrap}
-  .bigtitle .hl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:var(--accent);z-index:-1;transform:scaleX(0);transform-origin:left;animation:drawline .7s var(--ease-out) .35s forwards}
+  .bigtitle .hl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:var(--accent);z-index:-1;transform:scaleX(0);transform-origin:left;animation:drawline .7s var(--ease-out) .8s forwards}
+  .bigtitle .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:wordin .5s var(--ease-three) forwards;animation-delay:calc(var(--sw,0)*36ms + 80ms)}
+  @keyframes wordin{to{opacity:1;transform:none}}
   @keyframes drawline{to{transform:scaleX(1)}}
   .herosearch{flex:none;display:flex;align-items:center;gap:9px;background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;max-width:620px;margin-top:18px;box-shadow:4px 4px 0 var(--accent)}
   .herosearch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:13px 0;color:var(--ink);min-width:0}
@@ -101,7 +103,8 @@
   .reveal.in{opacity:1;transform:none}
 
   /* ---------- toolbar ---------- */
-  .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;position:sticky;top:10px;z-index:30;box-shadow:0 8px 22px rgba(33,26,18,.07)}
+  .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;position:sticky;top:10px;z-index:30;box-shadow:0 1px 2px rgba(33,26,18,.05),0 8px 22px -8px rgba(33,26,18,.12);transition:transform .22s var(--ease-out)}
+  .toolbar.dock-hidden{transform:translateY(calc(-100% - 14px))}
   .searchrow{display:flex;gap:10px;flex-wrap:wrap}
   .searchbox{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:0 12px}
   .searchbox input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:11px 0;color:var(--ink);min-width:0}
@@ -129,6 +132,8 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;animation:rise .36s var(--ease-three) backwards;animation-delay:calc(var(--i,0)*25ms);transition:transform .18s var(--ease-out),border-color .18s var(--ease-out),box-shadow .18s var(--ease-out)}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .cards.swap .card{animation:swapin .14s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*12ms)}
+  @keyframes swapin{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (hover:hover) and (pointer:fine){
     .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 12px 26px rgba(33,26,18,.09)}
   }
@@ -156,8 +161,13 @@
   .benefit{font-size:14px;color:var(--muted);margin:0}
   .benefit b{color:var(--accent-deep)}
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-  .go{display:inline-block;background:var(--ink);color:#fdf6e3;border:1px solid var(--ink);border-radius:10px;padding:10px 15px;white-space:nowrap;font-size:14px;font-weight:700;text-decoration:none;transition:transform .12s var(--ease-out),background-color .15s var(--ease-out)}
+  .go{display:inline-block;background:var(--ink);color:#fdf6e3;border:1px solid var(--ink);border-radius:10px;padding:10px 15px;white-space:nowrap;font-size:14px;font-weight:700;text-decoration:none;transition:transform .12s var(--ease-out),background-color .15s var(--ease-out),box-shadow .15s var(--ease-out);box-shadow:0 1px 2px rgba(33,26,18,.16),0 6px 14px -4px rgba(33,26,18,.18)}
   .go:active,.ghost:active,.btn:active{transform:scale(.97)}
+  @media (hover:hover) and (pointer:fine){
+    .go:hover,.ghost:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(33,26,18,.1),0 10px 20px -6px rgba(33,26,18,.16)}
+  }
+  .ghost,.btn{box-shadow:0 1px 2px rgba(33,26,18,.05)}
+  .btn:disabled{opacity:.7;cursor:default}
   .go:hover{background:#38302a}
   .ghost{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 14px;white-space:nowrap;font-size:14px;font-weight:650;text-decoration:none;cursor:pointer}
   .ghost:hover{border-color:var(--accent-deep)}
@@ -539,6 +549,7 @@ function updateResultLine(shown){
     (F.q ? ' untuk &ldquo;<b>' + esc(F.q) + '</b>&rdquo;' : '') + ' · ' + Object.keys(saved).filter(k => saved[k]).length + ' tersimpan di perangkat ini.';
 }
 function renderList(){
+  const wasFirst = firstRender;
   const items = sorted(DATA.filter(visible));
   updateResultLine(items.length);
   if (!items.length){
@@ -552,7 +563,7 @@ function renderList(){
     const isSaved = !!saved[s.id];
     const ageDays = s.checked ? -daysTo(s.checked) : null;
     const stale = ageDays !== null && ageDays > 45;
-    return '<article class="card' + (isSaved ? ' saved' : '') + '" style="--i:' + (firstRender ? Math.min(idx, 6) : 0) + '" data-card="' + esc(s.id) + '">' +
+    return '<article class="card' + (isSaved ? ' saved' : '') + '" style="--i:' + Math.min(idx, wasFirst ? 6 : 5) + '" data-card="' + esc(s.id) + '">' +
       '<div class="pillrow"><span class="pill ' + st + '">' + stLabel + '</span>' +
       '<span class="pill conf">' + esc(CONF_LABEL[s.confidence] || s.confidence) + '</span>' +
       (addedFresh(s) ? '<span class="newtag">baru</span>' : '') + '</div>' +
@@ -573,6 +584,7 @@ function renderList(){
         '<button type="button" class="ghost' + (isSaved ? ' on' : '') + '" data-save="' + esc(s.id) + '" aria-pressed="' + isSaved + '">' + (isSaved ? '✓ Tersimpan' : 'Simpan') + '</button>' +
       '</div></article>';
   }).join('');
+  $('cards').classList.toggle('swap', !wasFirst);
   $('cards').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => openDetail(b.dataset.detail, b));
   $('cards').querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
     const id = b.dataset.save;
@@ -898,7 +910,53 @@ $('viewSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) set
 $('prevM').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()-1, 1); renderCal(); };
 $('nextM').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1); renderCal(); };
 $('todayM').onclick = () => { cur = new Date(today().getFullYear(), today().getMonth(), 1); renderCal(); };
-$('btnIcs').onclick = downloadIcs;
+$('btnIcs').onclick = () => {
+  const b = $('btnIcs');
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = 'Menyiapkan…';
+  setTimeout(() => {
+    downloadIcs();
+    b.textContent = '✓ Diunduh';
+    setTimeout(() => { b.textContent = '↓ Ekspor .ics'; b.disabled = false; }, 1200);
+  }, 150);
+};
+
+/* word-by-word reveal judul (pola text-animation threeui) */
+(function revealTitle(){
+  const h = document.querySelector('.bigtitle');
+  if (!h || REDUCED) return;
+  const walk = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+          const sp = document.createElement('span');
+          sp.className = 'w'; sp.textContent = part;
+          frag.appendChild(sp);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === 1 && !child.classList.contains('w')){
+        walk(child);
+      }
+    });
+  };
+  walk(h);
+  h.querySelectorAll('.w').forEach((w, i) => w.style.setProperty('--sw', i));
+})();
+
+/* dock menyusut saat scroll turun, muncul lagi saat scroll naik (pola animated top dock) */
+(function dockScroll(){
+  if (!window.matchMedia('(min-width: 769px)').matches) return;
+  const tb = document.querySelector('.toolbar');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    tb.classList.toggle('dock-hidden', y > lastY && y > 240);
+    lastY = y;
+  }, { passive: true });
+})();
 
 $('sourceList').innerHTML = (META.sources || []).map(s =>
   '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : '<b>' + esc(s.name) + '</b>') +
